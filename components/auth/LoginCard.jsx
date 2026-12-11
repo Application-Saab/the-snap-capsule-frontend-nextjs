@@ -117,6 +117,14 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
     }
   }
 
+  // Apple and "more options" aren't available yet: count the click in
+  // Google Analytics (to see if people want them) and say so.
+  function comingSoon(option) {
+    trackEvent("login_option_click", { option });
+    setError("");
+    setInfo(option === "apple" ? "Sign in with Apple is coming soon. Please use Google or your email." : "More sign-in options are coming soon. Please use Google or your email.");
+  }
+
   async function handleGoogleCredential(credential) {
     setBusy("google");
     setError("");
@@ -203,8 +211,12 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
           </div>
 
           <div className="relative mt-5 flex items-center justify-center gap-[50px]">
-            <GoogleSignInButton onCredential={handleGoogleCredential} disabled={busy !== null} />
-            <ComingSoonCircle label="Sign in with Apple (coming soon)">
+            <GoogleSignInButton
+              onCredential={handleGoogleCredential}
+              onClick={() => trackEvent("login_option_click", { option: "google" })}
+              disabled={busy !== null}
+            />
+            <ComingSoonCircle label="Sign in with Apple (coming soon)" onClick={() => comingSoon("apple")}>
               <svg viewBox="0 0 24 24" className="h-7 w-7 text-[#1677ff]" aria-hidden>
                 <path
                   fill="currentColor"
@@ -212,7 +224,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
                 />
               </svg>
             </ComingSoonCircle>
-            <ComingSoonCircle label="More sign-in options (coming soon)">
+            <ComingSoonCircle label="More sign-in options (coming soon)" onClick={() => comingSoon("more")}>
               <span className="flex gap-[3px]" aria-hidden>
                 {[0, 1, 2, 3].map((i) => (
                   <span key={i} className="h-[6px] w-[6px] rounded-full bg-black/25" />
@@ -289,14 +301,16 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
   );
 }
 
-function ComingSoonCircle({ label, children }) {
+// Not available yet, but clickable so the click can be counted (a disabled
+// button doesn't report clicks); the label says "coming soon".
+function ComingSoonCircle({ label, onClick, children }) {
   return (
     <button
       type="button"
-      disabled
       aria-label={label}
       title={label}
-      className="flex h-[52px] w-[52px] cursor-not-allowed items-center justify-center rounded-full bg-white opacity-60 shadow-[0_4px_12px_rgba(0,0,0,0.08)]"
+      onClick={onClick}
+      className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-white opacity-60 shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition hover:opacity-80"
     >
       {children}
     </button>

@@ -6,15 +6,18 @@ const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 /**
  * Google's official round "G" sign-in button (Google Identity Services).
  * When the user approves, Google calls back with an ID token, which is
- * passed to `onCredential`.
+ * passed to `onCredential`. `onClick` runs when the button is clicked
+ * (the button is in Google's frame, so this uses Google's click_listener).
  */
-export default function GoogleSignInButton({ onCredential, disabled = false }) {
+export default function GoogleSignInButton({ onCredential, onClick, disabled = false }) {
   const holder = useRef(null);
   const callbackRef = useRef(onCredential);
+  const clickRef = useRef(onClick);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
 
   callbackRef.current = onCredential;
+  clickRef.current = onClick;
 
   const render = useCallback(() => {
     const gis = typeof window !== "undefined" && window.google && window.google.accounts && window.google.accounts.id;
@@ -32,6 +35,9 @@ export default function GoogleSignInButton({ onCredential, disabled = false }) {
       shape: "circle",
       theme: "outline",
       size: "large",
+      click_listener: () => {
+        if (clickRef.current) clickRef.current();
+      },
     });
     setReady(true);
   }, []);
@@ -42,7 +48,7 @@ export default function GoogleSignInButton({ onCredential, disabled = false }) {
   }, [render]);
 
   if (!CLIENT_ID) {
-    return <CircleShell title="Google sign-in is not configured" muted />;
+    return <CircleShell title="Google sign-in is not configured" muted onClick={onClick} />;
   }
 
   return (
@@ -67,9 +73,11 @@ export default function GoogleSignInButton({ onCredential, disabled = false }) {
   );
 }
 
-function CircleShell({ title, muted }) {
+function CircleShell({ title, muted, onClick }) {
   return (
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
     <span
+      onClick={onClick}
       className={`flex h-[52px] w-[52px] items-center justify-center rounded-full bg-white shadow-[0_4px_12px_rgba(0,0,0,0.08)] ${
         muted ? "opacity-50" : ""
       }`}
