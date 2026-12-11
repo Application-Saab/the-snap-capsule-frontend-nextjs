@@ -102,6 +102,7 @@ GA4 (Measurement ID `G-NXVQFLLPZ2`) is loaded in `pages/_app.js` via `lib/analyt
   | `login` | email-code or Google login succeeds | `method`: `email` / `google` |
   | `create_capsule` | a **new** Event Capsule is created (not when the same event already existed) | none |
   | `language_change` | a language/region is picked in the dropdown | `language` (e.g. `de`), `region` (e.g. `Europe`) |
+  | `login_option_click` | a sign-in button in the login popup is clicked | `option`: `google` / `apple` / `more` (Apple and "more" show "coming soon") |
 
 - **Setting:** `NEXT_PUBLIC_GA_ID`, read at build time. Production builds use `G-NXVQFLLPZ2` when it isn't set. Development (`npm run dev`) sends nothing unless it's set. Set `NEXT_PUBLIC_GA_ID=` (empty) to turn Analytics off.
 - Never send personal data (email, name, IDs) to Google Analytics.
