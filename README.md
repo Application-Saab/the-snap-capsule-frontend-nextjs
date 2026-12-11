@@ -100,6 +100,7 @@ GA4 (Measurement ID `G-NXVQFLLPZ2`) is loaded in `pages/_app.js` via `lib/analyt
   | Event | When | Parameters |
   |---|---|---|
   | `login` | email-code or Google login succeeds | `method`: `email` / `google` |
+  | `card_click` | a (non-clickable) card is clicked in "Smart Features" or "Perfect For Every Occasion" | `section`: `smart_features` / `occasions`; `card`: the card title (e.g. `Face Recognition`, `Birthday Party`) |
   | `create_capsule` | a **new** Event Capsule is created (not when the same event already existed) | none |
   | `language_change` | a language/region is picked in the dropdown | `language` (e.g. `de`), `region` (e.g. `Europe`) |
   | `login_option_click` | a sign-in button in the login popup is clicked | `option`: `google` / `apple` / `more` (Apple and "more" show "coming soon") |

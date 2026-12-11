@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SMART_FEATURES } from "../data";
 import { Section, SectionHeading } from "../shared";
+import { trackEvent } from "../../../lib/analytics";
 import "./SmartFeatures.css";
 
 export default function SmartFeatures() {
@@ -13,7 +14,13 @@ export default function SmartFeatures() {
         />
         <ul className="smart-features__list">
           {SMART_FEATURES.map((f) => (
-            <li key={f.title} className="smart-features__item">
+            // The cards don't do anything; a click is counted in Google
+            // Analytics to see which features people want to know more about.
+            <li
+              key={f.title}
+              className="smart-features__item"
+              onClick={() => trackEvent("card_click", { section: "smart_features", card: f.title })}
+            >
               <div className="smart-features__media">
                 <Image
                   src={f.image}
