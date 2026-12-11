@@ -2,6 +2,7 @@ import Image from "next/image";
 import { OCCASIONS } from "../data";
 import { ImagePlaceholder } from "../icons";
 import { Section } from "../shared";
+import { trackEvent } from "../../../lib/analytics";
 import "./Occasions.css";
 
 export default function Occasions() {
@@ -17,7 +18,13 @@ export default function Occasions() {
         {/* "rail" purani global class hai (scrollbar wagairah), isliye rakhi hai */}
         <ul className="rail occasions__rail">
           {OCCASIONS.map((o) => (
-            <li key={o.label} className="occasions__item">
+            // Not clickable; a click is counted in Google Analytics to see
+            // which occasions people are interested in.
+            <li
+              key={o.label}
+              className="occasions__item"
+              onClick={() => trackEvent("card_click", { section: "occasions", card: o.label })}
+            >
               {o.image ? (
                 <Image
                   src={o.image}
