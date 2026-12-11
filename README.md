@@ -90,6 +90,23 @@ A **language / region dropdown with flags** in the header (landing page and caps
 - Text typed into form fields and placeholders isn't translated; machine translations can be imperfect.
 - **TODO (pricing):** prices other than INR are placeholders, roughly the INR price rounded. Set the real prices before launch.
 
+## Google Analytics
+
+GA4 (Measurement ID `G-NXVQFLLPZ2`) is loaded in `pages/_app.js` via `lib/analytics.js`.
+
+- **Page views:** recorded automatically by GA4 Enhanced measurement, including pages opened inside the site.
+- **Events:**
+
+  | Event | When | Parameters |
+  |---|---|---|
+  | `login` | email-code or Google login succeeds | `method`: `email` / `google` |
+  | `create_capsule` | a **new** Event Capsule is created (not when the same event already existed) | none |
+  | `language_change` | a language/region is picked in the dropdown | `language` (e.g. `de`), `region` (e.g. `Europe`) |
+
+- **Setting:** `NEXT_PUBLIC_GA_ID`, read at build time. Production builds use `G-NXVQFLLPZ2` when it isn't set. Development (`npm run dev`) sends nothing unless it's set. Set `NEXT_PUBLIC_GA_ID=` (empty) to turn Analytics off.
+- Never send personal data (email, name, IDs) to Google Analytics.
+- Check it in Analytics → **Reports → Realtime** or **Admin → DebugView**.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
