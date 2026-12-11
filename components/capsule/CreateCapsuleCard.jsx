@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { isoDateFromToday } from "../../lib/dates";
 import { withVisitorId } from "../../lib/visitor";
+import { trackEvent } from "../../lib/analytics";
 
 const MIN_DATE = "1900-01-01";
 const MAX_YEARS_AHEAD = 5;
@@ -69,6 +70,8 @@ export default function CreateCapsuleCard({ customerId, onCreated, onSessionExpi
         return;
       }
       const capsule = data.data;
+      // 201 = a new capsule (200 = the same event already existed).
+      if (res.status === 201) trackEvent("create_capsule");
       onCreated({
         id: capsule.folderId,
         name: capsule.eventName || trimmed,

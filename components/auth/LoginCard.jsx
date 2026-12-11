@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import GoogleSignInButton from "./GoogleSignInButton";
 import OtpInput from "./OtpInput";
 import { withVisitorId } from "../../lib/visitor";
+import { trackEvent } from "../../lib/analytics";
 
 const RESEND_FALLBACK_SECONDS = 60;
 // The backend says how long its codes are (codeLength); 4 until it does.
@@ -105,6 +106,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
         if (data.code === "OTP_EXPIRED" || data.code === "OTP_TOO_MANY_ATTEMPTS") setResendIn(0);
         throw new Error(data.message || "That code didn't work. Please try again.");
       }
+      trackEvent("login", { method: "email" });
       finish(data.user);
     } catch (err) {
       // Clear the boxes so the next try starts from the first one.
@@ -121,6 +123,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
     try {
       const { ok, data } = await post("/api/auth/google", { credential });
       if (!ok) throw new Error(data.message || "Google sign-in failed. Please try again.");
+      trackEvent("login", { method: "google" });
       finish(data.user);
     } catch (err) {
       setError(err.message);
