@@ -87,7 +87,7 @@ One page per country market, plus the default English page at `/`, all from **on
 
 `/` is the default: English with ₹ prices. It also carries `x-default` and `en`, so searchers from any country without its own page land there.
 
-- **Prices:** each plan's `prices` in `components/landing/data.js`, per currency. A market shows **its own currency once that currency has a price there**, and the INR price until then. Only add prices you really charge.
+- **Prices:** each plan's `prices` in `components/landing/data.js`, one number per currency (INR, USD, GBP, EUR, AUD, CAD, AED, JPY). Every country page shows its own currency; a currency missing there falls back to INR. Change a number and rebuild.
 - **SEO:** every market page has its own canonical URL, `<html lang>`, Open Graph locale, product structured data in its currency, and `hreflang` links to all the others (also in `/sitemap.xml`). The footer links every market, so crawlers find them all.
 - **Choosing a market:** the header's country selector links to each page. The choice is saved in the `sc_market` cookie, and `/` then opens that page directly.
 - **No IP redirects:** search engines must see every page, so nobody is redirected by location. Instead, a visitor whose country has its own page (looked up from the IP with the offline `geoip-country` list; the IP isn't stored) sees a banner: "Visiting from India? See prices in ₹ on our India page". "Stay here" or "Go to …" saves the choice.

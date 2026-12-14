@@ -21,14 +21,16 @@ export const SMART_FEATURES = [
 // plans.items in locales/*.json (name, variant, features, button).
 export const PLANS = [
   {
-    // Price per currency. A market (lib/markets.js) shows its own currency
-    // once it's listed here, e.g. { INR: 199, USD: 2.99, GBP: 2.49, AED: 9.99 };
-    // until then it shows the INR price. Only add prices you really charge.
-    prices: { INR: 199 },
+    // Price per currency (yearly). Each country page (lib/markets.js) shows
+    // the price in its own currency; a currency missing here falls back to INR.
+    // Set 2026-12-14 as rounded price points, roughly $2.99 / $4.99 abroad.
+    // Change any number here and rebuild; nothing else needs editing.
+    //       India    USA       UK        Euro (DE/FR/ES/IT)  Australia  Canada     UAE         Japan
+    prices: { INR: 199, USD: 2.99, GBP: 2.49, EUR: 2.99, AUD: 4.49, CAD: 3.99, AED: 10.99, JPY: 450 },
     period: "year",
   },
   {
-    prices: { INR: 399 },
+    prices: { INR: 399, USD: 4.99, GBP: 3.99, EUR: 4.99, AUD: 7.49, CAD: 6.99, AED: 18.99, JPY: 750 },
     period: "year",
   },
 ];
