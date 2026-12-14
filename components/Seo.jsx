@@ -20,6 +20,10 @@ export default function Seo({
   imageAlt = SITE.name,
   type = "website",
   jsonLd = [],
+  // Market pages: [{ hreflang, href }] for every market (lib/markets.js),
+  // and the Open Graph locale of this one.
+  alternates = [],
+  ogLocale = SITE.locale,
 }) {
   const url = absoluteUrl(path);
   const imageUrl = image.startsWith("http") ? image : absoluteUrl(image);
@@ -32,10 +36,13 @@ export default function Seo({
       <meta name="robots" content={robots} />
       <meta name="theme-color" content="#97538c" />
       <link rel="canonical" href={url} />
+      {alternates.map((a) => (
+        <link key={a.hreflang} rel="alternate" hrefLang={a.hreflang} href={a.href} />
+      ))}
 
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content={SITE.name} />
-      <meta property="og:locale" content={SITE.locale} />
+      <meta property="og:locale" content={ogLocale} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />

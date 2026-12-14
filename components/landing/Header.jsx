@@ -1,5 +1,5 @@
 import BrandLogo from "../BrandLogo";
-import LanguageSwitcher from "../LanguageSwitcher";
+import MarketSwitcher from "../MarketSwitcher";
 import { NAV_LINKS } from "./data";
 import { MenuIcon } from "./icons";
 
@@ -7,7 +7,7 @@ import { MenuIcon } from "./icons";
 // again; its links are NAV_LINKS in ./data.js.
 const SHOW_MENU = false;
 
-// Logo + language dropdown (+ hamburger menu when SHOW_MENU). The menu opens
+// Logo + country selector (+ hamburger menu when SHOW_MENU). The menu opens
 // with a native <details> element so it works without client-side JavaScript.
 export default function Header() {
   return (
@@ -16,7 +16,7 @@ export default function Header() {
         <BrandLogo />
 
         <div className="flex items-center gap-1">
-          <LanguageSwitcher />
+          <MarketSwitcher />
           {SHOW_MENU ? (
             <details className="group relative">
               <summary

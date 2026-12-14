@@ -66,29 +66,25 @@ POST /api/internal/create-event-capsule        (signed in by the sc_session cook
 
 `/weblink-gallery` is for the signed-in owner for now: signed-out visitors go to the home page, and other users' capsules show 404. Photo uploads, albums, sharing and QR show "coming soon".
 
-## Languages, prices and dates
+## Country pages (markets)
 
-A **language / region dropdown with flags** in the header (landing page and capsule page). The choice changes three things:
+One page per country market, plus an international page, all from **one template** (`components/landing/LandingPage`) and **one list** (`lib/markets.js`):
 
-1. **Text:** the whole page, including popups opened later, is translated with Google's website translator. Nothing is hard-coded per language, so new content is translated automatically.
-2. **Prices:** plans show the region's currency (prices per currency in `PLANS[].prices`, `components/landing/data.js`).
-3. **Dates:** shown in the language's format, e.g. 5 December 2026 / December 5, 2026 / 5. Dezember 2026 / 2026年12月5日.
+| Address | Market | Page language | Currency | hreflang |
+|---|---|---|---|---|
+| `/` | International | English | USD | `x-default` |
+| `/in` | India | English | INR | `en-IN` |
+| `/us` | United States | English | USD | `en-US` |
+| `/gb` | United Kingdom | English | GBP (incl. VAT) | `en-GB` |
+| `/ae` | United Arab Emirates | English | AED | `en-AE` |
 
-| Region | Entry | Currency | Date example |
-|---|---|---|---|
-| Asia | English (India) **(default)**, हिन्दी | INR ₹199/- | 5 December 2026 |
-| Asia | 中文, 日本語, 한국어, ไทย, Bahasa Indonesia, Bahasa Melayu | CNY, JPY, KRW, THB, IDR, MYR | 2026年12月5日 … |
-| USA | English (US), Español (EE. UU.) | USD $2.49 | December 5, 2026 |
-| Europe | Français, Deutsch, Italiano, Português | EUR 1,99 € | 5. Dezember 2026 |
-| Saudi Arabia | العربية (right-to-left) | SAR | Gregorian calendar |
-
-- The choice is saved in the `sc_lang` cookie, plus Google's `googtrans` cookie (`/en/<code>`) for translated languages. It's kept across pages and visits.
-- Google's script loads only for translated languages. English (India) ↔ English (US) switches prices/dates without reloading; going back to English from a translated language reloads the original text.
-- Pages are rendered with the default (₹, English) on the server, and the saved choice is applied right after loading.
-- Prices and dates are marked `notranslate`, so Google doesn't change them. Use `className="notranslate"` (or `translate="no"`) for anything else that must not be translated.
-- **To add a language:** add an entry to `LANGUAGES` in `lib/translate.js` (id, label, region, `country` for the flag, Google `translate` code, `locale`, `currency`). Copy its flag SVG into `public/flags/`, and add the currency to each plan's `prices`.
-- Text typed into form fields and placeholders isn't translated; machine translations can be imperfect.
-- **TODO (pricing):** prices other than INR are placeholders, roughly the INR price rounded. Set the real prices before launch.
+- **Prices:** each plan's `prices` in `components/landing/data.js`, per currency. A market shows **its own currency once that currency has a price there**, and the INR price until then. Only add prices you really charge.
+- **SEO:** every market page has its own canonical URL, `<html lang>`, Open Graph locale, product structured data in its currency, and `hreflang` links to all the others (also in `/sitemap.xml`). The footer links every market, so crawlers find them all.
+- **Choosing a market:** the header's country selector links to each page. The choice is saved in the `sc_market` cookie, and `/` then opens that page directly.
+- **No IP redirects:** search engines must see every page, so nobody is redirected by location. Instead, a visitor whose country has its own page (looked up from the IP with the offline `geoip-country` list; the IP isn't stored) sees a banner: "Visiting from India? See prices in ₹ on our India page". "Stay here" or "Go to …" saves the choice.
+- **Dates** follow the market (5 December 2026 / December 5, 2026). The capsule page uses the saved market.
+- **Adding a market:** add an entry to `MARKETS` in `lib/markets.js`, its flag in `public/flags/`, and its currency to each plan's `prices`. A market in a new language (e.g. `/de`) needs the page text translated first: an English page marked as German hurts SEO.
+- **Country data:** `geoip-country` uses MaxMind's GeoLite2 data ("This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com"). Refresh it with `npm update geoip-country` every month or two.
 
 ## Google Analytics
 
@@ -102,7 +98,7 @@ GA4 (Measurement ID `G-NXVQFLLPZ2`) is loaded in `pages/_app.js` via `lib/analyt
   | `login` | email-code or Google login succeeds | `method`: `email` / `google` |
   | `card_click` | a (non-clickable) card is clicked in "Smart Features" or "Perfect For Every Occasion" | `section`: `smart_features` / `occasions`; `card`: the card title (e.g. `Face Recognition`, `Birthday Party`) |
   | `create_capsule` | a **new** Event Capsule is created (not when the same event already existed) | none |
-  | `language_change` | a language/region is picked in the dropdown | `language` (e.g. `de`), `region` (e.g. `Europe`) |
+  | `market_change` | a country is picked in the header selector or the country banner | `market` (e.g. `gb`), `from`: `switcher` / `banner` |
   | `login_option_click` | a sign-in button in the login popup is clicked | `option`: `google` / `apple` / `more` (Apple and "more" show "coming soon") |
 
 - **Setting:** `NEXT_PUBLIC_GA_ID`, read at build time. Production builds use `G-NXVQFLLPZ2` when it isn't set. Development (`npm run dev`) sends nothing unless it's set. Set `NEXT_PUBLIC_GA_ID=` (empty) to turn Analytics off.

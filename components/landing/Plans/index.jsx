@@ -5,7 +5,7 @@ import { PrimaryButton, Section, SectionHeading } from "../shared";
 import "./Plans.css";
 
 export default function Plans() {
-  // Price follows the region picked in the language dropdown (₹ by default).
+  // Price follows the page's market (lib/markets.js); ₹ until a market has its own price.
   const { formatPrice } = useLocale();
   return (
     <Section id="plans">
