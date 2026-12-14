@@ -114,7 +114,7 @@ GA4 (Measurement ID `G-NXVQFLLPZ2`) is loaded in `pages/_app.js` via `lib/analyt
 
   | Event | When | Parameters |
   |---|---|---|
-  | `login` | email-code or Google login succeeds | `method`: `email` / `google` |
+  | `login` | email-code or Google login succeeds | `method`: `email` / `google` (round button) / `google_one_tap` (account chooser that opens with the popup) |
   | `card_click` | a (non-clickable) card is clicked in "Smart Features" or "Perfect For Every Occasion" | `section`: `smart_features` / `occasions`; `card`: the card title (e.g. `Face Recognition`, `Birthday Party`) |
   | `create_capsule` | a **new** Event Capsule is created (not when the same event already existed) | none |
   | `market_change` | a country is picked in the header selector or the country banner | `market` (e.g. `gb`), `from`: `switcher` / `banner` |
