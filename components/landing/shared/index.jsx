@@ -32,7 +32,7 @@ export function SectionHeading({
 
 export default SectionHeading;
 
-// `shine`: a light streak sweeps across the button every 1.5 s (same effect
+// `shine`: a light streak sweeps across the button every 3 s (effect
 // as the "Create Invite" button on horaservices.com/wonderland). Used on the
 // Create Capsule buttons.
 export function PrimaryButton({ href = "#", onClick, children, className = "", icon = <ArrowRight />, shine = false }) {
