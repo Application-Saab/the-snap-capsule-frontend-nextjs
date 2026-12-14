@@ -260,6 +260,12 @@
     "codeGroup": "Code à {length} chiffres",
     "digit": "Chiffre {n} sur {length}"
   },
+  "account": {
+    "menu": "Menu du compte",
+    "signedInAs": "Connecté en tant que",
+    "signOut": "Se déconnecter",
+    "signingOut": "Déconnexion…"
+  },
   "capsuleForm": {
     "titleStart": "Créons votre",
     "titleAccent": "capsule",

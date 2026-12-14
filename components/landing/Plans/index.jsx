@@ -4,7 +4,9 @@ import { CheckCircle } from "../icons";
 import { PrimaryButton, Section, SectionHeading } from "../shared";
 import "./Plans.css";
 
-export default function Plans() {
+// onChoosePlan(cta) returns the click handler for a plan's button (opens the
+// sign-in / Create Capsule popup).
+export default function Plans({ onChoosePlan }) {
   const { plans } = useLocale().messages;
   // Price follows the page's market (lib/markets.js); ₹ until a market has its own price.
   const { formatPrice } = useLocale();
@@ -36,7 +38,12 @@ export default function Plans() {
                   {formatPrice(p.prices)}
                 </span>
               </p>
-              <PrimaryButton href="#" icon={null} className="plans__cta">
+              <PrimaryButton
+                href="#"
+                icon={null}
+                className="plans__cta"
+                onClick={onChoosePlan ? onChoosePlan(i === 0 ? "plan_photos" : "plan_photos_videos") : undefined}
+              >
                 {p.cta}
               </PrimaryButton>
             </li>

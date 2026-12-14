@@ -260,6 +260,12 @@
     "codeGroup": "{length}-stelliger Code",
     "digit": "Ziffer {n} von {length}"
   },
+  "account": {
+    "menu": "Kontomenü",
+    "signedInAs": "Angemeldet als",
+    "signOut": "Abmelden",
+    "signingOut": "Wird abgemeldet …"
+  },
   "capsuleForm": {
     "titleStart": "Lass uns deine",
     "titleAccent": "Kapsel erstellen",

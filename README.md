@@ -118,6 +118,8 @@ GA4 (Measurement ID `G-NXVQFLLPZ2`) is loaded in `pages/_app.js` via `lib/analyt
   | `card_click` | a (non-clickable) card is clicked in "Smart Features" or "Perfect For Every Occasion" | `section`: `smart_features` / `occasions`; `card`: the card title (e.g. `Face Recognition`, `Birthday Party`) |
   | `create_capsule` | a **new** Event Capsule is created (not when the same event already existed) | none |
   | `market_change` | a country is picked in the header selector or the country banner | `market` (e.g. `gb`), `from`: `switcher` / `banner` |
+  | `cta_click` | "Choose Annual Plan" or "Try Free Demo" is clicked (opens the sign-in / Create Capsule popup) | `cta`: `plan_photos` / `plan_photos_videos` / `try_demo` |
+  | `logout` | "Sign out" in the account menu | – |
   | `login_option_click` | a sign-in button in the login popup is clicked | `option`: `google` / `apple` / `more` (Apple and "more" show "coming soon") |
 
 - **Setting:** `NEXT_PUBLIC_GA_ID`, read at build time. Production builds use `G-NXVQFLLPZ2` when it isn't set. Development (`npm run dev`) sends nothing unless it's set. Set `NEXT_PUBLIC_GA_ID=` (empty) to turn Analytics off.

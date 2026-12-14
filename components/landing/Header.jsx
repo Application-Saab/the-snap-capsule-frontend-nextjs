@@ -1,5 +1,6 @@
 import BrandLogo from "../BrandLogo";
 import MarketSwitcher from "../MarketSwitcher";
+import AccountMenu from "../auth/AccountMenu";
 import { NAV_HREFS } from "./data";
 import { useMessages } from "../../lib/locale";
 import { MenuIcon } from "./icons";
@@ -8,9 +9,10 @@ import { MenuIcon } from "./icons";
 // again; its links are NAV_HREFS in ./data.js (labels: header.nav in locales/*.json).
 const SHOW_MENU = false;
 
-// Logo + country selector (+ hamburger menu when SHOW_MENU). The menu opens
-// with a native <details> element so it works without client-side JavaScript.
-export default function Header() {
+// Logo + country selector + the signed-in user's account menu (with "Sign
+// out"), plus the hamburger menu when SHOW_MENU. The hamburger menu opens with
+// a native <details> element so it works without client-side JavaScript.
+export default function Header({ user = null, onSignedOut }) {
   const { header } = useMessages();
   return (
     <header className="sticky top-0 z-30 bg-white shadow-header">
@@ -19,6 +21,7 @@ export default function Header() {
 
         <div className="flex items-center gap-1">
           <MarketSwitcher />
+          <AccountMenu user={user} onSignedOut={onSignedOut} />
           {SHOW_MENU ? (
             <details className="group relative">
               <summary

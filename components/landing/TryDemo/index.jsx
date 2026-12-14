@@ -19,7 +19,7 @@ function Perk({ icon, title, text }) {
 
 // The perks float around the device exactly like the design: absolute
 // positions in a 392px stage, centred on wider screens.
-export default function TryDemo() {
+export default function TryDemo({ onTryDemo }) {
   const { tryDemo } = useMessages();
   return (
     <section id="demo" className="try-demo">
@@ -55,7 +55,7 @@ export default function TryDemo() {
           </div>
           );
         })}
-        <PrimaryButton href="#plans" className="try-demo__cta">
+        <PrimaryButton href="#plans" onClick={onTryDemo} className="try-demo__cta">
           {tryDemo.cta}
         </PrimaryButton>
       </div>
