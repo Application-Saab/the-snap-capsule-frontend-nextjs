@@ -260,6 +260,12 @@
     "codeGroup": "Código de {length} dígitos",
     "digit": "Dígito {n} de {length}"
   },
+  "account": {
+    "menu": "Menú de la cuenta",
+    "signedInAs": "Has iniciado sesión como",
+    "signOut": "Cerrar sesión",
+    "signingOut": "Cerrando sesión…"
+  },
   "capsuleForm": {
     "titleStart": "Creemos tu",
     "titleAccent": "cápsula",

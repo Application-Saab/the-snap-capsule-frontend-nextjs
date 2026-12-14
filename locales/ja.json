@@ -260,6 +260,12 @@
     "codeGroup": "{length}桁のコード",
     "digit": "{length}桁中{n}桁目"
   },
+  "account": {
+    "menu": "アカウントメニュー",
+    "signedInAs": "ログイン中のアカウント",
+    "signOut": "ログアウト",
+    "signingOut": "ログアウト中…"
+  },
   "capsuleForm": {
     "titleStart": "さあ、あなたの",
     "titleAccent": "カプセルをつくりましょう",

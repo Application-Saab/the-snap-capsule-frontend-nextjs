@@ -260,6 +260,12 @@
     "codeGroup": "{length}-digit code",
     "digit": "Digit {n} of {length}"
   },
+  "account": {
+    "menu": "Account menu",
+    "signedInAs": "Signed in as",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…"
+  },
   "capsuleForm": {
     "titleStart": "Let's Create Your",
     "titleAccent": "Capsule",

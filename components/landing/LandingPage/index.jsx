@@ -20,6 +20,7 @@ import Footer from "../Footer";
 import MarketBanner from "../MarketBanner";
 import { absoluteUrl } from "../../../lib/site";
 import { marketAlternates } from "../../../lib/markets";
+import { trackEvent } from "../../../lib/analytics";
 
 
 // Landing page built from the Figma landing page design,
@@ -47,6 +48,24 @@ export default function LandingPage({ market, messages, suggested, jsonLd, robot
     },
     [currentUser],
   );
+
+  // "Choose Annual Plan" and "Try Free Demo" open the same popup as "Create
+  // Capsule": sign in first, then the event details. GA records which one.
+  const openFrom = useCallback(
+    (cta) => (event) => {
+      trackEvent("cta_click", { cta });
+      openCreateCapsule(event);
+    },
+    [openCreateCapsule],
+  );
+
+  // "Sign out" in the header: the backend cleared the session cookie; show
+  // the page signed-out (Create Capsule asks to sign in again).
+  const handleSignedOut = useCallback(() => {
+    setCurrentUser(null);
+    setCapsuleModal({ open: false, step: "login", customerId: null });
+    setNotice("");
+  }, []);
 
   const closeCapsuleModal = useCallback(() => setCapsuleModal((m) => ({ ...m, open: false })), []);
   // Back to "login" means the session ended (e.g. expired while the popup was open).
@@ -92,16 +111,16 @@ export default function LandingPage({ market, messages, suggested, jsonLd, robot
         ogLocale={market.ogLocale}
         imageAlt={messages.meta.imageAlt}
       />
-      <Header />
+      <Header user={currentUser} onSignedOut={handleSignedOut} />
       <MarketBanner current={market} suggested={suggested} />
       <main className="overflow-x-hidden bg-white mb-10">
         <Hero onCreateCapsule={openCreateCapsule} />
         <SmartFeatures/>
         <ShareQr />
         <Comparison />
-        <Plans />
+        <Plans onChoosePlan={openFrom} />
         <GuestJoin />
-        <TryDemo />
+        <TryDemo onTryDemo={openFrom("try_demo")} />
         <HowItWorks/>
         <CreateCapsuleCta onCreateCapsule={openCreateCapsule} />
         <Occasions />
