@@ -125,13 +125,13 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
     setInfo(option === "apple" ? "Sign in with Apple is coming soon. Please use Google or your email." : "More sign-in options are coming soon. Please use Google or your email.");
   }
 
-  async function handleGoogleCredential(credential) {
+  async function handleGoogleCredential(credential, viaOneTap = false) {
     setBusy("google");
     setError("");
     try {
       const { ok, data } = await post("/api/auth/google", { credential });
       if (!ok) throw new Error(data.message || "Google sign-in failed. Please try again.");
-      trackEvent("login", { method: "google" });
+      trackEvent("login", { method: viaOneTap ? "google_one_tap" : "google" });
       finish(data.user);
     } catch (err) {
       setError(err.message);
@@ -212,6 +212,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
 
           <div className="relative mt-5 flex items-center justify-center gap-[50px]">
             <GoogleSignInButton
+              oneTap
               onCredential={handleGoogleCredential}
               onClick={() => trackEvent("login_option_click", { option: "google" })}
               disabled={busy !== null}

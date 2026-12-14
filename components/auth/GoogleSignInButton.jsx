@@ -3,18 +3,33 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
+// Google's library is set up once per page (setting it up again can close an
+// open account chooser). Its answer goes to whichever button is on screen.
+let initialized = false;
+let onGoogleResponse = null;
+
 /**
  * Google's official round "G" sign-in button (Google Identity Services).
  * When the user approves, Google calls back with an ID token, which is
- * passed to `onCredential`. `onClick` runs when the button is clicked
- * (the button is in Google's frame, so this uses Google's click_listener).
+ * passed to `onCredential(token, viaOneTap)`. `onClick` runs when the button
+ * is clicked (the button is in Google's frame, so this uses Google's
+ * click_listener).
+ *
+ * With `oneTap`, Google's account chooser ("One Tap") also opens by itself
+ * as soon as the button is shown: the visitor's Google accounts signed in
+ * to this browser are listed and one tap signs them in, without typing an
+ * email. It's shown by the browser (FedCM), so it appears even though the
+ * login popup is on top. Google decides when it's shown: not when no Google
+ * account is signed in to the browser, and for a while after the visitor
+ * closes it (the browser's cool-down). The round button always works.
  */
-export default function GoogleSignInButton({ onCredential, onClick, disabled = false }) {
+export default function GoogleSignInButton({ onCredential, onClick, disabled = false, oneTap = false }) {
   const holder = useRef(null);
   const callbackRef = useRef(onCredential);
   const clickRef = useRef(onClick);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const prompted = useRef(false);
 
   callbackRef.current = onCredential;
   clickRef.current = onClick;
@@ -22,13 +37,22 @@ export default function GoogleSignInButton({ onCredential, onClick, disabled = f
   const render = useCallback(() => {
     const gis = typeof window !== "undefined" && window.google && window.google.accounts && window.google.accounts.id;
     if (!gis || !holder.current || !CLIENT_ID) return;
-    gis.initialize({
-      client_id: CLIENT_ID,
-      callback: (response) => callbackRef.current(response.credential),
-      ux_mode: "popup",
-      context: "signin",
-      itp_support: true,
-    });
+    // select_by says how the account was picked: "btn…" for the round
+    // button, anything else ("fedcm", "user", "auto"…) for One Tap.
+    onGoogleResponse = (response) =>
+      callbackRef.current(response.credential, !String(response.select_by || "").startsWith("btn"));
+    if (!initialized) {
+      initialized = true;
+      gis.initialize({
+        client_id: CLIENT_ID,
+        callback: (response) => onGoogleResponse && onGoogleResponse(response),
+        ux_mode: "popup",
+        context: "signin",
+        itp_support: true,
+        use_fedcm_for_prompt: true,
+        cancel_on_tap_outside: false,
+      });
+    }
     holder.current.innerHTML = "";
     gis.renderButton(holder.current, {
       type: "icon",
@@ -40,12 +64,26 @@ export default function GoogleSignInButton({ onCredential, onClick, disabled = f
       },
     });
     setReady(true);
-  }, []);
+    // render() runs several times (script load, React effect); show One Tap once.
+    if (oneTap && !prompted.current) {
+      prompted.current = true;
+      gis.prompt();
+    }
+  }, [oneTap]);
 
   // The script may already be loaded when navigating back to this page.
   useEffect(() => {
     render();
   }, [render]);
+
+  // Close the account chooser when the login popup closes.
+  useEffect(
+    () => () => {
+      const gis = typeof window !== "undefined" && window.google && window.google.accounts && window.google.accounts.id;
+      if (prompted.current && gis) gis.cancel();
+    },
+    [],
+  );
 
   if (!CLIENT_ID) {
     return <CircleShell title="Google sign-in is not configured" muted onClick={onClick} />;
