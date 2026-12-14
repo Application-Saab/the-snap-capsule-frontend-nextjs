@@ -1,0 +1,138 @@
+import { useRouter } from "next/router";
+import { useCallback, useEffect, useState } from "react";
+import Seo from "../../Seo";
+import CreateCapsuleModal from "../../capsule/CreateCapsuleModal";
+
+import Header from "../Header";
+import Hero from "../Hero";
+import SmartFeatures from "../SmartFeatures";
+import ShareQr from "../ShareQr";
+import Comparison from "../Comparison";
+import Plans from "../Plans";
+import GuestJoin from "../GuestJoin";
+import TryDemo from "../TryDemo";
+import HowItWorks from "../HowItWorks";
+import CreateCapsuleCta from "../CreateCapsuleCta";
+import Occasions from "../Occasions";
+import AboutCapsule from "../AboutCapsule";
+import Faq from "../Faq";
+import Footer from "../Footer";
+import MarketBanner from "../MarketBanner";
+import { absoluteUrl } from "../../../lib/site";
+import { marketAlternates } from "../../../lib/markets";
+
+
+// Landing page built from the Figma landing page design,
+// frame 10750:5359. Section order matches the design top to bottom.
+// One template for every market page ("/", /in, /us, /gb, /ae): props come
+// from landingPageProps (lib/landing.js).
+export default function LandingPage({ market, messages, suggested, jsonLd, robots, user }) {
+  const router = useRouter();
+  // Signed-in user from getServerSideProps; updated after signing in in the popup.
+  const [currentUser, setCurrentUser] = useState(user);
+  // Create Capsule popup: { open, step: "login" | "details", customerId }
+  const [capsuleModal, setCapsuleModal] = useState({ open: false, step: "login", customerId: null });
+  const [notice, setNotice] = useState("");
+
+  // "Create Capsule" / "Create Now": signed in (known from the server) → the
+  // event details; otherwise sign in first. No browser request needed.
+  const openCreateCapsule = useCallback(
+    (event) => {
+      if (event) event.preventDefault();
+      setCapsuleModal(
+        currentUser
+          ? { open: true, step: "details", customerId: currentUser.id }
+          : { open: true, step: "login", customerId: null },
+      );
+    },
+    [currentUser],
+  );
+
+  const closeCapsuleModal = useCallback(() => setCapsuleModal((m) => ({ ...m, open: false })), []);
+  // Back to "login" means the session ended (e.g. expired while the popup was open).
+  const changeCapsuleStep = useCallback((step) => {
+    if (step === "login") setCurrentUser(null);
+    setCapsuleModal((m) => ({ ...m, open: true, step }));
+  }, []);
+  // Logged in inside the popup: remember who, then show the event details.
+  const handleSignedIn = useCallback((signedInUser) => {
+    if (signedInUser) setCurrentUser(signedInUser);
+    setCapsuleModal({ open: true, step: "details", customerId: signedInUser ? signedInUser.id : null });
+  }, []);
+  // After creating, open the capsule's weblink gallery page on this site.
+  const handleCapsuleCreated = useCallback(
+    (capsule) => {
+      setCapsuleModal((m) => ({ ...m, open: false }));
+      router.push(galleryPath(capsule.id));
+    },
+    [router],
+  );
+
+  // <html lang> comes from the server; keep it right after switching
+  // markets inside the site too.
+  useEffect(() => {
+    document.documentElement.lang = market.lang;
+  }, [market.lang]);
+
+  useEffect(() => {
+    if (!notice) return undefined;
+    const timer = setTimeout(() => setNotice(""), 4000);
+    return () => clearTimeout(timer);
+  }, [notice]);
+
+  return (
+    <>
+      <Seo
+        path={market.path}
+        title={market.short ? `${messages.meta.title} ${market.short}` : messages.meta.title}
+        description={messages.meta.description}
+        robots={robots}
+        jsonLd={jsonLd}
+        alternates={marketAlternates(absoluteUrl)}
+        ogLocale={market.ogLocale}
+        imageAlt={messages.meta.imageAlt}
+      />
+      <Header />
+      <MarketBanner current={market} suggested={suggested} />
+      <main className="overflow-x-hidden bg-white mb-10">
+        <Hero onCreateCapsule={openCreateCapsule} />
+        <SmartFeatures/>
+        <ShareQr />
+        <Comparison />
+        <Plans />
+        <GuestJoin />
+        <TryDemo />
+        <HowItWorks/>
+        <CreateCapsuleCta onCreateCapsule={openCreateCapsule} />
+        <Occasions />
+        <AboutCapsule />
+        <Faq />
+      </main>
+      <Footer />
+      <CreateCapsuleModal
+        open={capsuleModal.open}
+        step={capsuleModal.step}
+        customerId={capsuleModal.customerId}
+        onSignedIn={handleSignedIn}
+        onClose={closeCapsuleModal}
+        onStepChange={changeCapsuleStep}
+        onCreated={handleCapsuleCreated}
+      />
+      <p
+        role="status"
+        aria-live="polite"
+        className={`fixed inset-x-0 bottom-6 z-40 mx-auto w-fit max-w-[90%] rounded-full bg-brand-ink px-5 py-2.5 text-center font-inter text-[14px] font-medium text-white shadow-lg transition-opacity ${
+          notice ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
+        {notice}
+      </p>
+    </>
+  );
+}
+
+// Same page as the backend's webLink (/weblink-gallery?galleryId=…), kept on
+// this site so it also works on localhost and preview deployments.
+function galleryPath(galleryId) {
+  return `/weblink-gallery?galleryId=${encodeURIComponent(galleryId)}`;
+}

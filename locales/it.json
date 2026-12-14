@@ -1,0 +1,280 @@
+{
+  "meta": {
+    "title": "Condividi le foto degli eventi con QR code e IA | Snap Capsule",
+    "description": "Raccogli le foto di tutti gli invitati in un album privato dell'evento. Condividi un link o un QR code e trova le tue foto con il riconoscimento facciale. Per matrimoni, compleanni e altro.",
+    "imageAlt": "App Snap Capsule con una galleria condivisa di un evento di famiglia",
+    "productDescription": "Uno spazio privato online in cui host e invitati caricano, organizzano e condividono tutte le foto di un evento, con condivisione tramite QR code e riconoscimento facciale con IA."
+  },
+  "common": {
+    "viewAllText": "Event Capsule ti aiuta a conservare facilmente tutti i tuoi momenti speciali …",
+    "viewAllLink": "Vedi tutti i dettagli →",
+    "close": "Chiudi",
+    "imagePending": "Immagine in arrivo"
+  },
+  "header": {
+    "openMenu": "Apri il menu",
+    "mainNav": "Menu principale",
+    "nav": ["Funzionalità", "Come funziona", "Piani", "Demo gratuita", "FAQ"]
+  },
+  "market": {
+    "selectorLabel": "Paese: {country}. Cambia paese",
+    "chooseCountry": "Scegli il tuo paese",
+    "aroundTheWorld": "Snap Capsule nel mondo",
+    "bannerLabel": "Snap Capsule per {country}",
+    "bannerLocalPrices": "Ti trovi in {country}? Guarda i prezzi in {symbol} sulla nostra pagina {page}.",
+    "bannerVisit": "Ti trovi in {country}? Visita la nostra pagina {page}.",
+    "bannerGo": "Vai alla pagina {page}",
+    "bannerStay": "Resta qui"
+  },
+  "hero": {
+    "titleFirst": "Ogni ricordo.",
+    "titleRest": "Merita la sua",
+    "titleAccent": "capsula privata",
+    "text": "Crea uno spazio bellissimo dove gli invitati possono vedere e condividere tutte le foto della tua festa.",
+    "rating": "Amato da oltre 10.000 host",
+    "cta": "Crea capsula",
+    "imageAlt": "App Event Capsule con una galleria di foto di famiglia"
+  },
+  "smartFeatures": {
+    "title": "Funzioni intelligenti per i tuoi ricordi",
+    "subtitle": "Proteggi, organizza e condividi ogni ricordo dell'evento, tutto in un unico posto",
+    "items": [
+      { "title": "Cassaforte privata dell'host", "text": "Uno spazio sicuro e privato per i ricordi." },
+      { "title": "Crea gallerie", "text": "Ricordi al sicuro e ben organizzati." },
+      { "title": "Mi piace e condividi", "text": "Goditi, condividi e salva i ricordi." },
+      { "title": "Riconoscimento facciale", "text": "I volti vengono riconosciuti automaticamente." },
+      { "title": "Creazione di album", "text": "Ordinate automaticamente in «Le mie foto»." },
+      { "title": "Aggiungi foto", "text": "Carica foto e video." }
+    ]
+  },
+  "shareQr": {
+    "title": "Condividi un QR code o un link",
+    "text": "Gli invitati scansionano il tuo QR code o aprono il tuo link per caricare subito foto e video nella tua galleria online. Modelli eleganti inclusi.",
+    "imageAlt": "Espositore da tavolo con QR code accanto a uno smartphone che mostra la galleria dell'evento"
+  },
+  "comparison": {
+    "title": "I tuoi ricordi meritano di più.",
+    "subtitle": "Dalle foto sparse a un unico spazio per i ricordi, ben organizzato.",
+    "oldTitle": "IL VECCHIO MODO",
+    "oldTagline": "Disperso. Rischioso. Difficile da gestire.",
+    "capsuleTitle": "EVENT CAPSULE",
+    "capsuleTagline": "Organizzato, sicuro, senza fatica.",
+    "oldWay": [
+      ["Le foto si perdono", "Ricordi sparsi tra telefoni e chat"],
+      ["La memoria di WhatsApp si riempie", "Foto importanti spariscono con le vecchie chat"],
+      ["Nessuna ricerca semplice", "Trovare una foto significa scorrerne migliaia"],
+      ["Ognuno ha foto diverse", "Nessuno ha la raccolta completa"],
+      ["Link e file scadono", "I link di Drive si perdono, vengono bloccati o dimenticati"],
+      ["I ricordi svaniscono", "Le foto restano sepolte nei dispositivi"]
+    ],
+    "capsuleWay": [
+      ["Tutte le foto in un unico posto", "Ogni invitato carica in uno spazio privato dell'evento"],
+      ["Caricamenti illimitati degli invitati", "Raccogli ogni momento speciale di tutti"],
+      ["Riconoscimento facciale con IA", "Trova subito tutte le foto in cui ci sei"],
+      ["Ricordi completi dell'evento", "I momenti di tutti, riuniti"],
+      ["Un unico link privato", "Condividilo una volta e tutti accedono facilmente"],
+      ["Ricordi per sempre", "I ricordi dell'evento al sicuro e sempre accessibili"]
+    ]
+  },
+  "plans": {
+    "title": "Scegli il piano perfetto per il tuo evento",
+    "items": [
+      {
+        "name": "Piano Single Capsule",
+        "variant": "(Solo foto)",
+        "features": ["1 Event Capsule", "Fino a 1.500 foto", "Rinnovo annuale"],
+        "cta": "Scegli il piano annuale →"
+      },
+      {
+        "name": "Piano Single Capsule",
+        "variant": "(Foto e video)",
+        "features": ["Foto e video", "Fino a 1.500 foto", "Rinnovo annuale"],
+        "cta": "Scegli il piano annuale →"
+      }
+    ]
+  },
+  "guestJoin": {
+    "title": "Come partecipano i tuoi invitati",
+    "subtitle": "È semplice! Invita i tuoi ospiti e lascia che creino, condividano e facciano parte dei tuoi momenti speciali.",
+    "steps": [
+      { "title": "Ricevi l'invito", "text": "L'host condivide un link tramite WhatsApp, SMS o social." },
+      { "title": "Crea il tuo profilo", "text": "Apri il link e accedi in pochi secondi." },
+      { "title": "Condividi i tuoi momenti", "text": "Carica foto, video o messaggi nella galleria dell'evento." },
+      { "title": "Mi piace e commenti", "text": "Reagisci ai post degli invitati e partecipa alla festa." },
+      { "title": "Rivivi i ricordi", "text": "Goditi tutti i momenti condivisi in un unico posto, per sempre!" }
+    ]
+  },
+  "tryDemo": {
+    "title": "Prova prima di decidere",
+    "subtitle": "Scopri la nostra piattaforma con una demo gratuita e scopri quanto è semplice e potente.",
+    "imageAlt": "Anteprima dell'app Event Capsule",
+    "cta": "Prova la demo gratuita",
+    "perks": [
+      { "title": "Accesso completo", "text": "Tutte le funzioni e gli strumenti, senza limiti." },
+      { "title": "Nessuna carta di credito", "text": "Registrati e inizia a esplorare gratis." },
+      { "title": "Facile e veloce", "text": "Per iniziare basta un minuto." },
+      { "title": "Provalo in prima persona", "text": "Provalo tu stesso e scopri se fa per te." }
+    ]
+  },
+  "howItWorks": {
+    "title": "Come funziona",
+    "subtitle": "Scopri quanto è facile creare, condividere e rivivere i tuoi ricordi.",
+    "steps": [
+      { "title": "Crea una capsula", "text": "Crea la tua Event Capsule in pochi secondi." },
+      { "title": "Aggiungi foto", "text": "Tu e i tuoi invitati caricate le foto dell'evento." },
+      { "title": "Condividi il link", "text": "Condividi subito il link con i tuoi invitati." },
+      { "title": "La magia dell'IA", "text": "La nostra IA riconosce i volti e organizza tutto." },
+      { "title": "Goditi i ricordi", "text": "Metti mi piace, condividi, scarica e rivivi i ricordi." },
+      { "title": "Scansiona il QR code", "text": "Condividi il QR code con gli invitati per vedere le immagini." }
+    ]
+  },
+  "createCta": {
+    "title": "Crea una Event Capsule",
+    "text": "Costruisci la tua Event Capsule da zero. Aggiungi dettagli, foto e impostazioni e rendila davvero tua.",
+    "cta": "Crea ora"
+  },
+  "occasions": {
+    "title": "Perfetto per ogni occasione",
+    "subtitle": "Qualunque sia l'evento, i tuoi ricordi restano al sicuro, organizzati e facili da rivivere",
+    "items": ["Festa di compleanno", "Matrimoni e fidanzamenti", "Evento aziendale", "Viaggi e vacanze", "Baby shower"]
+  },
+  "about": {
+    "eyebrow": "Cos'è Snap Capsule?",
+    "title": "L'app per condividere le foto degli eventi, per ogni festa",
+    "intro": [
+      "Snap Capsule raccoglie tutte le foto del tuo evento in un album privato online, chiamato Event Capsule. Crea una capsula, condividi un unico link o QR code con gli invitati e ognuno aggiunge le foto che ha scattato. Basta inseguire le foto tra gruppi WhatsApp, link di Drive e rullini.",
+      "Il nostro riconoscimento facciale con IA ordina le foto per te, così ogni invitato trova in pochi secondi quelle in cui compare. Matrimoni, compleanni, eventi aziendali, viaggi e baby shower: ogni ricordo resta insieme, organizzato e facile da rivivere."
+    ],
+    "points": [
+      {
+        "title": "Raccogli le foto di ogni invitato",
+        "text": "Condividi la tua capsula con un link su WhatsApp, via SMS o sui social, oppure metti il QR code su un segnaposto. Gli invitati si uniscono in pochi secondi e caricano foto e video."
+      },
+      {
+        "title": "Trova le tue foto con il riconoscimento facciale",
+        "text": "L'IA riconosce i volti e ordina automaticamente le foto in album, così nessuno deve scorrere migliaia di immagini per trovarsi."
+      },
+      {
+        "title": "Un album privato per ogni evento",
+        "text": "Ogni evento ha la sua capsula privata. Possono unirsi solo le persone con cui condividi il link o il QR code, e tu mantieni il controllo come host."
+      },
+      {
+        "title": "Pensato per eventi in tutto il mondo",
+        "text": "Snap Capsule funziona in qualsiasi browser moderno ed è disponibile in italiano, inglese, tedesco, francese, spagnolo e giapponese, così amici e parenti possono partecipare da ovunque."
+      }
+    ],
+    "popularUses": "Utilizzi più diffusi",
+    "keywords": [
+      "Condivisione foto del matrimonio",
+      "Foto di feste di compleanno",
+      "Foto di eventi aziendali",
+      "Foto di baby shower",
+      "Album di viaggi e vacanze",
+      "Condivisione foto con QR code"
+    ]
+  },
+  "faq": {
+    "title": "Domande frequenti",
+    "items": [
+      {
+        "q": "Cos'è Snap Capsule?",
+        "a": "Snap Capsule è un'app per condividere le foto degli eventi. Crei una Event Capsule privata per la tua festa, la condividi con un link o un QR code, e tu e i tuoi invitati caricate tutte le foto in un unico posto. Il riconoscimento facciale con IA aiuta poi ognuno a trovare le foto in cui compare."
+      },
+      {
+        "q": "Come aggiungono le foto gli invitati?",
+        "a": "Condividi il link della tua capsula su WhatsApp, via SMS o sui social, oppure fai scansionare il tuo QR code. Gli invitati aprono il link, accedono velocemente e caricano le loro foto (e i video con il piano Foto e video) direttamente nella galleria dell'evento."
+      },
+      {
+        "q": "Come mi aiuta il riconoscimento facciale a trovare le mie foto?",
+        "a": "La nostra IA riconosce i volti nelle foto caricate e le ordina automaticamente, così vedi tutte le foto in cui ci sei senza scorrere l'intero evento."
+      },
+      {
+        "q": "La mia capsula dell'evento è privata?",
+        "a": "Sì. Ogni evento ha la sua capsula privata e possono unirsi solo le persone con cui condividi il link o il QR code. Come host, le tue foto sono conservate nella tua cassaforte privata."
+      },
+      {
+        "q": "Quante foto posso aggiungere a una capsula?",
+        "a": "Ogni piano Single Capsule include una Event Capsule con un massimo di 1.500 foto, e ogni invitato può caricare le sue."
+      },
+      {
+        "q": "Gli invitati possono caricare anche video?",
+        "a": "Sì, con il piano Single Capsule (Foto e video). Il piano Solo foto è per le immagini."
+      },
+      {
+        "q": "Quanto costa Snap Capsule?",
+        "a": "Ci sono due piani annuali: Solo foto, e Foto e video. Entrambi includono una Event Capsule e si rinnovano ogni anno. Trovi il prezzo attuale nella sezione Piani di questa pagina."
+      },
+      {
+        "q": "Posso provarlo prima di pagare?",
+        "a": "Sì. La demo gratuita offre accesso completo a tutte le funzioni e non serve una carta di credito. Per iniziare basta un minuto."
+      },
+      {
+        "q": "Per quali eventi posso usare Snap Capsule?",
+        "a": "Per qualsiasi evento in cui si scattano foto: matrimoni e fidanzamenti, feste di compleanno, eventi aziendali, viaggi e vacanze, baby shower, rimpatriate e molto altro."
+      },
+      {
+        "q": "Posso scaricare e condividere le foto?",
+        "a": "Sì. Tu e i tuoi invitati potete mettere mi piace, condividere e scaricare le foto della capsula e rivivere insieme i ricordi."
+      },
+      {
+        "q": "Posso usare Snap Capsule nel mio paese?",
+        "a": "Sì. Snap Capsule funziona in qualsiasi browser moderno, ovunque siate tu e i tuoi invitati. Usa il menu dei paesi in alto nella pagina per vedere il sito nella tua lingua e nella tua regione."
+      }
+    ]
+  },
+  "login": {
+    "welcome": "Benvenuto su",
+    "getStarted": "Iniziamo",
+    "getStartedAccent": "subito",
+    "emailIntro": "Accedi con il tuo indirizzo email",
+    "emailLabel": "Indirizzo email",
+    "emailPlaceholder": "Il tuo indirizzo email",
+    "getOtp": "Ricevi il codice",
+    "sendingCode": "Invio del codice…",
+    "or": "OPPURE",
+    "verification": "Verifica",
+    "checkEmail": "Controlla la tua email, abbiamo inviato",
+    "otpTo": "un codice a",
+    "resend": "Invia di nuovo il codice",
+    "resendIn": "Invia di nuovo il codice tra {time}",
+    "sending": "Invio…",
+    "continue": "Continua",
+    "verifying": "Verifica in corso…",
+    "signingIn": "Accesso in corso…",
+    "secure": "Accesso sicuro",
+    "fast": "Facile e veloce",
+    "support": "Assistenza 24/7",
+    "appleLabel": "Accedi con Apple (in arrivo)",
+    "moreLabel": "Altre opzioni di accesso (in arrivo)",
+    "appleSoon": "L'accesso con Apple arriverà presto. Usa Google o il tuo indirizzo email.",
+    "moreSoon": "Altre opzioni di accesso arriveranno presto. Usa Google o il tuo indirizzo email.",
+    "invalidEmail": "Inserisci un indirizzo email valido.",
+    "sendFailed": "Non siamo riusciti a inviare il codice. Riprova.",
+    "newCodeSent": "Ti abbiamo inviato un nuovo codice.",
+    "enterCode": "Inserisci il codice di {length} cifre ricevuto via email.",
+    "codeFailed": "Il codice non è valido. Riprova.",
+    "googleFailed": "Accesso con Google non riuscito. Riprova.",
+    "googleContinue": "Continua con Google",
+    "googleNotConfigured": "L'accesso con Google non è configurato",
+    "googleLoadFailed": "Impossibile caricare l'accesso con Google. Controlla la connessione e ricarica la pagina.",
+    "codeGroup": "Codice di {length} cifre",
+    "digit": "Cifra {n} di {length}"
+  },
+  "capsuleForm": {
+    "titleStart": "Creiamo la tua",
+    "titleAccent": "capsula",
+    "intro": "Raccontaci il tuo evento e conserva tutti i ricordi insieme.",
+    "nameLabel": "Nome dell'evento",
+    "namePlaceholder": "Nome dell'evento",
+    "dateLabel": "Data dell'evento",
+    "datePlaceholder": "Data dell'evento",
+    "submit": "Crea Event Capsule",
+    "creating": "Creazione della capsula…",
+    "footer": "Rendiamo i tuoi ricordi senza tempo!",
+    "nameRequired": "Inserisci il nome dell'evento.",
+    "dateRequired": "Scegli la data dell'evento.",
+    "dateInvalid": "Scegli una data valida.",
+    "createFailed": "Impossibile creare la capsula. Riprova.",
+    "network": "Impossibile raggiungere il server. Riprova."
+  }
+}

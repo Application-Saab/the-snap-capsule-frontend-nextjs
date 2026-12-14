@@ -20,10 +20,9 @@ export default function App({ Component, pageProps }) {
   useEffect(() => {
     registerVisitor();
   }, []);
-  // LocaleProvider re-applies the language/region chosen in the dropdown
-  // (translation, prices, dates) on every page.
+  // LocaleProvider: the page's market (lib/markets.js) and text (locales/*.json).
   return (
-    <LocaleProvider>
+    <LocaleProvider market={pageProps.market} messages={pageProps.messages}>
       {/* Google Analytics 4 (lib/analytics.js); off when there's no Measurement ID. */}
       {GA_ID ? (
         <>

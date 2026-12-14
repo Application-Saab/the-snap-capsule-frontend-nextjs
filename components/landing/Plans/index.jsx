@@ -5,16 +5,19 @@ import { PrimaryButton, Section, SectionHeading } from "../shared";
 import "./Plans.css";
 
 export default function Plans() {
-  // Price follows the region picked in the language dropdown (₹ by default).
+  const { plans } = useLocale().messages;
+  // Price follows the page's market (lib/markets.js); ₹ until a market has its own price.
   const { formatPrice } = useLocale();
   return (
     <Section id="plans">
       <div className="plans">
-        <SectionHeading title="Choose Perfect Plan For Event" />
+        <SectionHeading title={plans.title} />
         {/* "rail" purani global class hai (scrollbar wagairah), isliye rakhi hai */}
         <ul className="rail plans__rail">
-          {PLANS.map((p) => (
-            <li key={p.variant} className="plans__card">
+          {PLANS.map((plan, i) => {
+            const p = { ...plan, ...plans.items[i] };
+            return (
+            <li key={i} className="plans__card">
               <div className="plans__head">
                 <h3 className="plans__name">{p.name}</h3>
                 <p className="plans__variant">{p.variant}</p>
@@ -37,7 +40,8 @@ export default function Plans() {
                 {p.cta}
               </PrimaryButton>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </Section>

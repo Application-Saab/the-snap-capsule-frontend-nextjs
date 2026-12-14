@@ -1,14 +1,16 @@
-import { ABOUT } from "../data";
+import { ABOUT_ICONS } from "../data";
 import { Section } from "../shared";
+import { useMessages } from "../../../lib/locale";
 
 // "What is Snap Capsule?": a short explanation of the product in plain
 // language, for visitors and for search engines (event photo sharing,
-// QR code photo sharing, face recognition, occasions). Copy is in data.js.
+// QR code photo sharing, face recognition, occasions). Text: about in locales/*.json.
 export default function AboutCapsule() {
+  const { about: ABOUT } = useMessages();
   return (
     <Section id="about" inner="px-4 pb-4 pt-8">
       <p className="text-center font-inter text-[12px] font-semibold uppercase tracking-[0.08em] text-brand">
-        What is Snap Capsule?
+        {ABOUT.eyebrow}
       </p>
       <h2 className="mx-auto mt-2 max-w-[560px] text-center font-poppins text-[20px] font-bold leading-[1.3] text-brand-ink sm:text-[24px]">
         {ABOUT.title}
@@ -20,10 +22,10 @@ export default function AboutCapsule() {
       </div>
 
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-        {ABOUT.points.map((point) => (
-          <li key={point.title} className="flex gap-3 rounded-[12px] border border-[#eee6f3] bg-[#fbf8fd] p-4">
+        {ABOUT.points.map((point, i) => (
+          <li key={i} className="flex gap-3 rounded-[12px] border border-[#eee6f3] bg-[#fbf8fd] p-4">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-brand/10 text-brand">
-              <PointIcon name={point.icon} />
+              <PointIcon name={ABOUT_ICONS[i]} />
             </span>
             <div>
               <h3 className="font-inter text-[15px] font-semibold leading-snug text-brand-ink">{point.title}</h3>
@@ -33,7 +35,7 @@ export default function AboutCapsule() {
         ))}
       </ul>
 
-      <ul className="mt-5 flex flex-wrap justify-center gap-2" aria-label="Popular uses">
+      <ul className="mt-5 flex flex-wrap justify-center gap-2" aria-label={ABOUT.popularUses}>
         {ABOUT.keywords.map((keyword) => (
           <li key={keyword} className="rounded-full bg-brand/10 px-3 py-1 font-inter text-[12px] font-medium text-brand">
             {keyword}

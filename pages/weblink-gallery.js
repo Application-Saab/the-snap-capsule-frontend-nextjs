@@ -1,8 +1,9 @@
 import Seo from "../components/Seo";
 import BrandLogo from "../components/BrandLogo";
 import CapsuleHome from "../components/capsule/CapsuleHome";
-import LanguageSwitcher from "../components/LanguageSwitcher";
 import { backendUrl, clearedSessionCookie, getSessionToken } from "../lib/auth";
+import { marketFromCookie } from "../lib/geo";
+import { marketProps } from "../lib/markets";
 
 // /weblink-gallery?galleryId=<folder _id>: the Event Capsule page the
 // backend's webLink points to. Server-rendered for the signed-in owner.
@@ -34,8 +35,11 @@ export async function getServerSideProps({ req, res, query }) {
 
   res.setHeader("Cache-Control", "private, no-store");
   const capsule = data.data;
+  // Dates follow the market the visitor picked (default: international).
+  const market = marketFromCookie(req);
   return {
     props: {
+      market: market ? marketProps(market) : null,
       capsule: {
         id: capsule.folderId,
         name: capsule.eventName,
@@ -54,7 +58,6 @@ export default function WeblinkGalleryPage({ capsule }) {
         <header className="sticky top-0 z-30 bg-white shadow-header">
           <div className="mx-auto flex h-[66px] w-full max-w-[780px] items-center justify-between px-4">
             <BrandLogo />
-            <LanguageSwitcher />
           </div>
         </header>
         <main>

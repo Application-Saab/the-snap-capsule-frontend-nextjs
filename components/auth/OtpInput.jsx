@@ -1,4 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { fmt } from "../../lib/i18n";
+import { useMessages } from "../../lib/locale";
 
 /**
  * One box per digit of the login code.
@@ -11,6 +13,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
  * @param onChange (code) => void, digits only
  */
 const OtpInput = forwardRef(function OtpInput({ length, value, onChange, disabled = false, invalid = false }, ref) {
+  const { login: t } = useMessages();
   const boxes = useRef([]);
   // Box to focus once the new value has rendered (focusing straight away
   // would run before React updates the boxes).
@@ -97,7 +100,7 @@ const OtpInput = forwardRef(function OtpInput({ length, value, onChange, disable
   }
 
   return (
-    <div className="flex justify-center gap-3" role="group" aria-label={`${length}-digit code`}>
+    <div className="flex justify-center gap-3" role="group" aria-label={fmt(t.codeGroup, { length })}>
       {Array.from({ length }, (_, i) => (
         <input
           key={i}
@@ -109,7 +112,7 @@ const OtpInput = forwardRef(function OtpInput({ length, value, onChange, disable
           pattern="[0-9]*"
           autoComplete={i === 0 ? "one-time-code" : "off"}
           maxLength={i === 0 ? length : 1}
-          aria-label={`Digit ${i + 1} of ${length}`}
+          aria-label={fmt(t.digit, { n: i + 1, length })}
           aria-invalid={invalid || undefined}
           value={value[i] || ""}
           disabled={disabled}

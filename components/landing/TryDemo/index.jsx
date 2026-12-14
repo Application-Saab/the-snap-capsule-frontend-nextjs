@@ -3,6 +3,7 @@ import { DEMO_PERKS, IMAGES } from "../data";
 import { PerkIcon } from "../icons";
 import { PrimaryButton, ViewAllDetails } from "../shared";
 import "./TryDemo.css";
+import { useMessages } from "../../../lib/locale";
 
 function Perk({ icon, title, text }) {
   return (
@@ -19,12 +20,13 @@ function Perk({ icon, title, text }) {
 // The perks float around the device exactly like the design: absolute
 // positions in a 392px stage, centred on wider screens.
 export default function TryDemo() {
+  const { tryDemo } = useMessages();
   return (
     <section id="demo" className="try-demo">
       <div className="try-demo__head">
-        <h2 className="try-demo__title">Try Before You Commit</h2>
+        <h2 className="try-demo__title">{tryDemo.title}</h2>
         <p className="try-demo__subtitle">
-          Explore our platform with a free demo and experience how easy and powerful it is to use.
+          {tryDemo.subtitle}
         </p>
       </div>
 
@@ -32,14 +34,16 @@ export default function TryDemo() {
       <div className="try-demo__stage">
         <Image
           src={IMAGES.appPhone}
-          alt="Event Capsule app preview"
+          alt={tryDemo.imageAlt}
           width={220}
           height={304}
           className="try-demo__phone"
         />
-        {DEMO_PERKS.map((p) => (
+        {DEMO_PERKS.map((perk, i) => {
+          const p = { ...perk, ...tryDemo.perks[i] };
+          return (
           <div
-            key={p.title}
+            key={i}
             className={`try-demo__perk-slot ${
               p.side === "left"
                 ? "try-demo__perk-slot--left"
@@ -49,9 +53,10 @@ export default function TryDemo() {
           >
             <Perk {...p} />
           </div>
-        ))}
+          );
+        })}
         <PrimaryButton href="#plans" className="try-demo__cta">
-          Try Free Demo
+          {tryDemo.cta}
         </PrimaryButton>
       </div>
 
