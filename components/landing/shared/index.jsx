@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "../icons";
 import "./shared.css";
+import { useMessages } from "../../../lib/locale";
 
 export function Section({ id, className = "", inner = "", children }) {
   return (
@@ -45,13 +46,14 @@ export function PrimaryButton({ href = "#", onClick, children, className = "", i
 }
 
 export function ViewAllDetails({ href = "#how-it-works", className = "" }) {
+  const { common } = useMessages();
   return (
     <div className={`flex flex-col items-center gap-[5px] px-[8px] text-center font-inter text-[12px] font-medium ${className}`}>
       <p className="leading-[13px] text-black/80 min-[380px]:whitespace-nowrap">
-        Event Capsule makes it easy to keep all your special moments ...
+        {common.viewAllText}
       </p>
       <Link href={href} className="leading-[13px] text-brand hover:underline">
-        View All Details →
+        {common.viewAllLink}
       </Link>
     </div>
   );

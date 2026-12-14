@@ -139,3 +139,7 @@
   font-size: clamp(11.5px, 3.562vw, 14px);
   font-weight: 700;
 }
+/* Title Case only for English; other languages keep their own case. */
+.plans__name:not(:lang(en)) {
+  text-transform: none;
+}

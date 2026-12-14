@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { CAPSULE_WAY, IMAGES, OLD_WAY } from "../data";
+import { IMAGES } from "../data";
 import { CheckBadge, CrossBadge } from "../icons";
 import { Section, SectionHeading } from "../shared";
 import "./Comparison.css";
+import { useMessages } from "../../../lib/locale";
 
 function ComparisonCard({ tone, title, tagline, image, items }) {
   const old = tone === "old";
@@ -40,27 +41,28 @@ function ComparisonCard({ tone, title, tagline, image, items }) {
 }
 
 export default function Comparison() {
+  const { comparison: c } = useMessages();
   return (
     <Section>
       <div className="comparison">
         <SectionHeading
-          title="Your Memories Deserve Better."
-          subtitle="From scattered photos to one beautifully organized memory space."
+          title={c.title}
+          subtitle={c.subtitle}
         />
         <div className="comparison__cards">
           <ComparisonCard
             tone="old"
-            title="THE OLD WAY"
-            tagline="Scattered. Risky. Hard to Manage."
+            title={c.oldTitle}
+            tagline={c.oldTagline}
             image={IMAGES.oldWayFolder}
-            items={OLD_WAY}
+            items={c.oldWay}
           />
           <ComparisonCard
             tone="capsule"
-            title="EVENT CAPSULE"
-            tagline="Organized, Secure, Effortless."
+            title={c.capsuleTitle}
+            tagline={c.capsuleTagline}
             image={IMAGES.capsuleFolder}
-            items={CAPSULE_WAY}
+            items={c.capsuleWay}
           />
         </div>
       </div>

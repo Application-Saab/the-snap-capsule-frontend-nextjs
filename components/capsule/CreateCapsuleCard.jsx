@@ -3,6 +3,7 @@ import { useState } from "react";
 import { isoDateFromToday } from "../../lib/dates";
 import { withVisitorId } from "../../lib/visitor";
 import { trackEvent } from "../../lib/analytics";
+import { useMessages } from "../../lib/locale";
 
 const MIN_DATE = "1900-01-01";
 const MAX_YEARS_AHEAD = 5;
@@ -21,6 +22,7 @@ const CREATE_CAPSULE_API = "/api/internal/create-event-capsule";
  * @param headingId        id for the heading (the popup uses it as its label)
  */
 export default function CreateCapsuleCard({ customerId, onCreated, onSessionExpired, headingId = "create-capsule-heading" }) {
+  const { capsuleForm: t } = useMessages();
   const [name, setName] = useState("");
   const [eventDate, setEventDate] = useState("");
   const [dateFocused, setDateFocused] = useState(false);
@@ -31,15 +33,15 @@ export default function CreateCapsuleCard({ customerId, onCreated, onSessionExpi
     event.preventDefault();
     const trimmed = name.trim();
     if (trimmed.length < 2) {
-      setError({ field: "name", message: "Please enter an event name." });
+      setError({ field: "name", message: t.nameRequired });
       return;
     }
     if (!eventDate) {
-      setError({ field: "eventDate", message: "Please choose the event date." });
+      setError({ field: "eventDate", message: t.dateRequired });
       return;
     }
     if (eventDate < MIN_DATE || eventDate > isoDateFromToday(MAX_YEARS_AHEAD)) {
-      setError({ field: "eventDate", message: "Please choose a valid event date." });
+      setError({ field: "eventDate", message: t.dateInvalid });
       return;
     }
 
@@ -61,7 +63,7 @@ export default function CreateCapsuleCard({ customerId, onCreated, onSessionExpi
         return;
       }
       if (!res.ok || data.error || !data.data) {
-        const message = data.message || "Couldn't create the capsule. Please try again.";
+        const message = data.message || t.createFailed;
         setError({
           field: res.status === 400 ? (/date/i.test(message) ? "eventDate" : "name") : null,
           message,
@@ -82,7 +84,7 @@ export default function CreateCapsuleCard({ customerId, onCreated, onSessionExpi
     } catch {
       setError({
         field: null,
-        message: "We couldn't reach the server. Please try again.",
+        message: t.network,
       });
       setBusy(false);
     }
@@ -108,10 +110,10 @@ export default function CreateCapsuleCard({ customerId, onCreated, onSessionExpi
 
       <div className="mt-3 text-center">
         <h2 id={headingId} className="font-inter text-[24px] font-semibold leading-tight text-black">
-          Let&apos;s Create Your <span className="text-brand">Capsule</span>
+          {t.titleStart} <span className="text-brand">{t.titleAccent}</span>
         </h2>
         <p className="mx-auto mt-2 max-w-[300px] font-inter text-[16px] leading-snug text-black/80">
-          Tell us about your event and keep every memory together.
+          {t.intro}
         </p>
       </div>
 
@@ -121,12 +123,12 @@ export default function CreateCapsuleCard({ customerId, onCreated, onSessionExpi
             <CakeIcon />
           </FieldIcon>
           <label htmlFor="capsule-name" className="sr-only">
-            Event name
+            {t.nameLabel}
           </label>
           <input
             id="capsule-name"
             type="text"
-            placeholder="Event Name"
+            placeholder={t.namePlaceholder}
             autoComplete="off"
             maxLength={80}
             value={name}
@@ -145,13 +147,13 @@ export default function CreateCapsuleCard({ customerId, onCreated, onSessionExpi
             <CalendarIcon />
           </FieldIcon>
           <label htmlFor="capsule-date" className="sr-only">
-            Event date
+            {t.dateLabel}
           </label>
           {/* Shows "Event Date" as a placeholder, then the native date picker. */}
           <input
             id="capsule-date"
             type={dateFocused || eventDate ? "date" : "text"}
-            placeholder="Event Date"
+            placeholder={t.datePlaceholder}
             min={MIN_DATE}
             max={isoDateFromToday(MAX_YEARS_AHEAD)}
             value={eventDate}
@@ -183,10 +185,10 @@ export default function CreateCapsuleCard({ customerId, onCreated, onSessionExpi
           className="mt-1 flex h-[50px] w-full items-center justify-center gap-2 rounded-[10px] bg-brand font-inter text-[17px] font-bold text-white shadow-[0_4px_10px_rgba(151,83,140,0.25)] transition hover:bg-[#82467a] disabled:opacity-60"
         >
           {busy ? (
-            "Creating your capsule…"
+            t.creating
           ) : (
             <>
-              Create Event Capsule <span aria-hidden>→</span>
+              {t.submit} <span aria-hidden>→</span>
             </>
           )}
         </button>
@@ -196,7 +198,7 @@ export default function CreateCapsuleCard({ customerId, onCreated, onSessionExpi
         {error.message ? (
           <span className="text-danger">{error.message}</span>
         ) : (
-          <span className="text-black/50">Let&apos;s make your memories timeless!</span>
+          <span className="text-black/50">{t.footer}</span>
         )}
       </p>
 

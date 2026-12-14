@@ -1,5 +1,6 @@
 import Script from "next/script";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useMessages } from "../../lib/locale";
 
 const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
@@ -10,6 +11,7 @@ const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
  * (the button is in Google's frame, so this uses Google's click_listener).
  */
 export default function GoogleSignInButton({ onCredential, onClick, disabled = false }) {
+  const { login: t } = useMessages();
   const holder = useRef(null);
   const callbackRef = useRef(onCredential);
   const clickRef = useRef(onClick);
@@ -48,7 +50,7 @@ export default function GoogleSignInButton({ onCredential, onClick, disabled = f
   }, [render]);
 
   if (!CLIENT_ID) {
-    return <CircleShell title="Google sign-in is not configured" muted onClick={onClick} />;
+    return <CircleShell title={t.googleNotConfigured} muted onClick={onClick} />;
   }
 
   return (
@@ -64,10 +66,10 @@ export default function GoogleSignInButton({ onCredential, onClick, disabled = f
         className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-full bg-white shadow-[0_4px_12px_rgba(0,0,0,0.08)] ${
           disabled ? "pointer-events-none opacity-60" : ""
         }`}
-        title={failed ? "Google sign-in couldn't load. Check your connection and refresh." : "Continue with Google"}
+        title={failed ? t.googleLoadFailed : t.googleContinue}
       >
         {!ready ? <GoogleMark className="absolute h-6 w-6" /> : null}
-        <span ref={holder} aria-label="Continue with Google" />
+        <span ref={holder} aria-label={t.googleContinue} />
       </span>
     </>
   );

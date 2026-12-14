@@ -144,3 +144,17 @@ text-transform: capitalize;
 .hero__avatar:first-child {
   margin-left: 0;
 }
+/* Title Case is an English convention: other languages keep the case
+   written in their locales file. */
+.hero__title:not(:lang(en)),
+.hero__title-accent:not(:lang(en)),
+.hero__cta:not(:lang(en)) {
+  text-transform: none;
+}
+
+/* Japanese has no spaces, so break between phrases rather than mid-word. */
+.hero__title:lang(ja),
+.hero__text:lang(ja) {
+  word-break: auto-phrase;
+  letter-spacing: 0.02em;
+}

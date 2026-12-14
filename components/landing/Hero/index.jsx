@@ -4,20 +4,22 @@ import { ChevronRight, Stars } from "../icons";
 import { PrimaryButton, Section } from "../shared";
 import { AVATARS } from "../data";
 import "./Hero.css";
+import { useMessages } from "../../../lib/locale";
 
 // onCreateCapsule opens the login popup; the href is the no-JavaScript fallback.
 export default function Hero({ onCreateCapsule }) {
+  const { hero } = useMessages();
   return (
     <Section>
       <div className="hero">
         <div className="hero__content">
           <h1 className="hero__title">
-            <span className="hero__title-first">Every Memory.</span>
+            <span className="hero__title-first">{hero.titleFirst}</span>
             <br />
-            Deserves One Private <span className="hero__title-accent">Capsule</span>
+            {hero.titleRest} <span className="hero__title-accent">{hero.titleAccent}</span>
           </h1>
           <p className="hero__text">
-            Create one beautiful space where guests can view and share all your celebration photos.
+            {hero.text}
           </p>
 
           <div className="hero__rating">
@@ -33,7 +35,7 @@ export default function Hero({ onCreateCapsule }) {
               ))}
             </div>
             <div className="hero__rating-body">
-              <span className="hero__rating-label">Love by 10,000+ Hosts</span>
+              <span className="hero__rating-label">{hero.rating}</span>
               <span className="hero__rating-stars">
                 <Stars size={11} />
                 <span className="hero__rating-score">4.9/5</span>
@@ -42,13 +44,13 @@ export default function Hero({ onCreateCapsule }) {
           </div>
 
           <PrimaryButton href="#plans" onClick={onCreateCapsule} icon={<ChevronRight />} className="hero__cta">
-            Create Capsule
+            {hero.cta}
           </PrimaryButton>
         </div>
 
         <Image
           src={IMAGES.appPhone}
-          alt="Event Capsule app showing a family photo gallery"
+          alt={hero.imageAlt}
           width={164}
           height={227}
           priority

@@ -1,9 +1,13 @@
 import { absoluteUrl } from "../lib/site";
+import { MARKETS, marketAlternates } from "../lib/markets";
 
 // Add new public pages here as the site grows.
 // Set `lastmod` (YYYY-MM-DD) to the date the page content last really changed.
 // Update it only when you edit the page. Do not use today's date automatically.
-const PAGES = [{ path: "/", lastmod: "2026-11-24" }];
+// Every market's home page (/, /in, /us…) is listed, each with the others as
+// hreflang alternates, so search engines find all of them at once.
+const MARKET_PAGES_LASTMOD = "2026-12-14";
+const PAGES = MARKETS.map((m) => ({ path: m.path, lastmod: MARKET_PAGES_LASTMOD, alternates: true }));
 
 // Escape characters that are not allowed raw inside XML text.
 function escapeXml(value) {
@@ -29,11 +33,16 @@ function buildSitemap() {
   const urls = all
     .map((p) => {
       const lastmod = p.lastmod ? `\n    <lastmod>${escapeXml(p.lastmod)}</lastmod>` : "";
-      return `  <url>\n    <loc>${escapeXml(absoluteUrl(p.path))}</loc>${lastmod}\n  </url>`;
+      const alternates = p.alternates
+        ? marketAlternates(absoluteUrl)
+            .map((a) => `\n    <xhtml:link rel="alternate" hreflang="${escapeXml(a.hreflang)}" href="${escapeXml(a.href)}"/>`)
+            .join("")
+        : "";
+      return `  <url>\n    <loc>${escapeXml(absoluteUrl(p.path))}</loc>${lastmod}${alternates}\n  </url>`;
     })
     .join("\n");
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
 }
 
 // Rendered on the server at /sitemap.xml.

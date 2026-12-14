@@ -1,0 +1,280 @@
+{
+  "meta": {
+    "title": "Event Photo Sharing App with QR Code & AI | Snap Capsule",
+    "description": "Collect every guest's photos in one private event album. Share a link or QR code, find your photos with AI face recognition. For weddings, birthdays and more.",
+    "imageAlt": "Snap Capsule app showing a shared family event gallery",
+    "productDescription": "A private online space where hosts and guests upload, organize and share every photo from an event, with QR code sharing and AI face recognition."
+  },
+  "common": {
+    "viewAllText": "Event Capsule makes it easy to keep all your special moments ...",
+    "viewAllLink": "View All Details →",
+    "close": "Close",
+    "imagePending": "Image pending"
+  },
+  "header": {
+    "openMenu": "Open menu",
+    "mainNav": "Main",
+    "nav": ["Features", "How It Works", "Plans", "Free Demo", "FAQ"]
+  },
+  "market": {
+    "selectorLabel": "Country: {country}. Change country",
+    "chooseCountry": "Choose your country",
+    "aroundTheWorld": "Snap Capsule around the world",
+    "bannerLabel": "Snap Capsule for {country}",
+    "bannerLocalPrices": "Visiting from {country}? See prices in {symbol} on our {page} page.",
+    "bannerVisit": "Visiting from {country}? Visit our {page} page.",
+    "bannerGo": "Go to {page} page",
+    "bannerStay": "Stay here"
+  },
+  "hero": {
+    "titleFirst": "Every Memory.",
+    "titleRest": "Deserves One Private",
+    "titleAccent": "Capsule",
+    "text": "Create one beautiful space where guests can view and share all your celebration photos.",
+    "rating": "Love by 10,000+ Hosts",
+    "cta": "Create Capsule",
+    "imageAlt": "Event Capsule app showing a family photo gallery"
+  },
+  "smartFeatures": {
+    "title": "Smart Features For Your Memories",
+    "subtitle": "Secure, organize & share every event memory — all in one place",
+    "items": [
+      { "title": "Private Host Locker", "text": "Secure & private memory locker." },
+      { "title": "Create Galleries", "text": "Keep memories safe & organized." },
+      { "title": "Like, Share", "text": "Enjoy, share & save memories." },
+      { "title": "Face Recognition", "text": "Faces tagged automatically." },
+      { "title": "Album Creation", "text": "Auto-sorted into My Photos." },
+      { "title": "Add New Photos", "text": "Upload photos & videos." }
+    ]
+  },
+  "shareQr": {
+    "title": "Share QR Code or Link",
+    "text": "Guests can scan your QR code or click on your link to instantly upload photos and videos to your online gallery. Beautiful templates included.",
+    "imageAlt": "QR code table stand next to a phone showing the event gallery"
+  },
+  "comparison": {
+    "title": "Your Memories Deserve Better.",
+    "subtitle": "From scattered photos to one beautifully organized memory space.",
+    "oldTitle": "THE OLD WAY",
+    "oldTagline": "Scattered. Risky. Hard to Manage.",
+    "capsuleTitle": "EVENT CAPSULE",
+    "capsuleTagline": "Organized, Secure, Effortless.",
+    "oldWay": [
+      ["Photos Get Lost", "Memories scattered across phones & chats"],
+      ["WhatsApp Storage Fills Up", "Important photos get deleted with old chats"],
+      ["No Easy Photo Search", "Finding one photo means scrolling through thousands"],
+      ["Everyone Has Different Photos", "No one has the complete collection"],
+      ["Links & Files Expire", "Drive links get lost, blocked or forgotten"],
+      ["Memories Fade Over Time", "Photos stay buried across devices"]
+    ],
+    "capsuleWay": [
+      ["All Photos in One Place", "Every guest uploads to one private event space"],
+      ["Unlimited Guest Uploads", "Collect every special moment from everyone"],
+      ["AI Face Recognition", "Find every photo featuring you instantly"],
+      ["Complete Event Memories", "Bring everyone’s moments together"],
+      ["One Private Event Link", "Share once and give everyone easy access"],
+      ["Memories Stay Forever", "Keep your event memories safe and accessible"]
+    ]
+  },
+  "plans": {
+    "title": "Choose Perfect Plan For Event",
+    "items": [
+      {
+        "name": "Single Capsule Plan",
+        "variant": "(Photos Only)",
+        "features": ["1 Event Capsule", "Up to 1500 Photos", "Annual Renewal"],
+        "cta": "Choose Annual Plan →"
+      },
+      {
+        "name": "Single Capsule Plan",
+        "variant": "(Photos & Videos)",
+        "features": ["Photos & Videos", "Up to 1500 Photos", "Annual Renewal"],
+        "cta": "Choose Annual Plan →"
+      }
+    ]
+  },
+  "guestJoin": {
+    "title": "How Your Guest Can Join",
+    "subtitle": "It’s simple! Invite your guests, and let them create, share and be a part of your special moments.",
+    "steps": [
+      { "title": "Get The Invite", "text": "Your host will share a link via WhatsApp, SMS, or social media." },
+      { "title": "Create Your Profile", "text": "Click the link and quickly log in to get started." },
+      { "title": "Share Your Moments", "text": "Upload photos, videos, or messages to the event gallery." },
+      { "title": "Like & Comment", "text": "React to guests’ posts and be part of the celebration." },
+      { "title": "Relive the Memories", "text": "Enjoy all the shared moments in one place, forever!" }
+    ]
+  },
+  "tryDemo": {
+    "title": "Try Before You Commit",
+    "subtitle": "Explore our platform with a free demo and experience how easy and powerful it is to use.",
+    "imageAlt": "Event Capsule app preview",
+    "cta": "Try Free Demo",
+    "perks": [
+      { "title": "Full Access", "text": "Get complete access to all features and tools - no limits." },
+      { "title": "No Credit Card Required", "text": "Just sign up and start exploring for free." },
+      { "title": "Quick & Easy", "text": "It only takes a minute to get started." },
+      { "title": "Hands-on Experience", "text": "Try it out yourself and see how it fits your needs." }
+    ]
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "subtitle": "See how easy it is to create, share & relive your memories.",
+    "steps": [
+      { "title": "Create Capsule", "text": "Create your unique Event Capsule in seconds." },
+      { "title": "Add Photos", "text": "You & your guests upload photos from the event." },
+      { "title": "Share Link", "text": "Share the link with your guests instantly." },
+      { "title": "AI Magic", "text": "Our AI detects faces and organizes everything." },
+      { "title": "Enjoy Memories", "text": "Like, share, download and relive memories." },
+      { "title": "Scan QR Code", "text": "Share the QR code with your guests to view images." }
+    ]
+  },
+  "createCta": {
+    "title": "Create Event Capsule",
+    "text": "Build your Event Capsule from the ground up. Add details, photos, settings and make it truly yours.",
+    "cta": "Create Now"
+  },
+  "occasions": {
+    "title": "Perfect For Every Occasion",
+    "subtitle": "No matter the event, your memories stay safe, organized and easy to relive",
+    "items": ["Birthday Party", "Weddings & Engagements", "Corporate Event", "Trip & Vacations", "Baby Shower"]
+  },
+  "about": {
+    "eyebrow": "What is Snap Capsule?",
+    "title": "The event photo sharing app for every celebration",
+    "intro": [
+      "Snap Capsule collects every photo from your event in one private online album, called an Event Capsule. Create a capsule, share one link or QR code with your guests, and everyone adds the photos they took. No more chasing pictures across WhatsApp groups, Drive links and camera rolls.",
+      "Our AI face recognition sorts the photos for you, so every guest can find the pictures they appear in within seconds. Weddings, birthdays, corporate events, trips and baby showers: every memory stays together, organized and easy to relive."
+    ],
+    "points": [
+      {
+        "title": "Collect photos from every guest",
+        "text": "Share your capsule by link on WhatsApp, SMS or social media, or put the QR code on a table card. Guests join in seconds and upload their photos and videos."
+      },
+      {
+        "title": "Find your photos with face recognition",
+        "text": "AI detects faces and sorts photos into albums automatically, so nobody has to scroll through thousands of pictures to find themselves."
+      },
+      {
+        "title": "One private album per event",
+        "text": "Each event gets its own private capsule. Only the people you share your link or QR code with can join, and you stay in control as the host."
+      },
+      {
+        "title": "Made for events around the world",
+        "text": "Snap Capsule works in any modern browser and is available in English, German, French, Spanish, Italian and Japanese, so friends and family can join from anywhere."
+      }
+    ],
+    "popularUses": "Popular uses",
+    "keywords": [
+      "Wedding photo sharing",
+      "Birthday party photos",
+      "Corporate event photos",
+      "Baby shower photos",
+      "Trip & vacation albums",
+      "QR code photo sharing"
+    ]
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "items": [
+      {
+        "q": "What is Snap Capsule?",
+        "a": "Snap Capsule is an event photo sharing app. You create a private Event Capsule for your celebration, share it with a link or QR code, and you and your guests upload every photo to one place. AI face recognition then helps everyone find the photos they appear in."
+      },
+      {
+        "q": "How do guests add photos to my event?",
+        "a": "Share your capsule link on WhatsApp, SMS or social media, or let guests scan your QR code. They open the link, log in quickly, and upload their photos (and videos on the Photos & Videos plan) straight to your event gallery."
+      },
+      {
+        "q": "How does face recognition help me find my photos?",
+        "a": "Our AI detects the faces in uploaded photos and sorts them automatically, so you can see every photo featuring you without scrolling through the whole event."
+      },
+      {
+        "q": "Is my event capsule private?",
+        "a": "Yes. Every event gets its own private capsule, and only the people you share your link or QR code with can join it. As the host, your photos are kept in your private host locker."
+      },
+      {
+        "q": "How many photos can I add to one capsule?",
+        "a": "Each Single Capsule Plan includes one Event Capsule with up to 1,500 photos, and every guest you invite can upload to it."
+      },
+      {
+        "q": "Can guests upload videos too?",
+        "a": "Yes, with the Single Capsule Plan (Photos & Videos). The Photos Only plan is for pictures."
+      },
+      {
+        "q": "How much does Snap Capsule cost?",
+        "a": "There are two yearly plans: Photos Only, and Photos & Videos. Both include one Event Capsule and renew every year. See the Plans section on this page for the current price."
+      },
+      {
+        "q": "Can I try it before I pay?",
+        "a": "Yes. The free demo gives you full access to all features, and no credit card is required. It only takes a minute to get started."
+      },
+      {
+        "q": "Which events can I use Snap Capsule for?",
+        "a": "Any event where people take photos: weddings and engagements, birthday parties, corporate events, trips and vacations, baby showers, reunions and more."
+      },
+      {
+        "q": "Can I download and share the photos?",
+        "a": "Yes. You and your guests can like, share and download photos from the capsule and relive the memories together."
+      },
+      {
+        "q": "Can I use Snap Capsule outside India?",
+        "a": "Yes. Snap Capsule works in any modern web browser, wherever you and your guests are. Use the country menu at the top of the page to see the site in your language and region."
+      }
+    ]
+  },
+  "login": {
+    "welcome": "Welcome to",
+    "getStarted": "Get",
+    "getStartedAccent": "Started",
+    "emailIntro": "Login with your email address",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "Enter Your Email",
+    "getOtp": "Get OTP",
+    "sendingCode": "Sending code…",
+    "or": "OR",
+    "verification": "Verification",
+    "checkEmail": "Check your email, we have sent you",
+    "otpTo": "an OTP to",
+    "resend": "Resend Code",
+    "resendIn": "Resend Code in {time}",
+    "sending": "Sending…",
+    "continue": "Continue",
+    "verifying": "Verifying…",
+    "signingIn": "Signing you in…",
+    "secure": "Secure Login",
+    "fast": "Fast & Easy",
+    "support": "24/7 Support",
+    "appleLabel": "Sign in with Apple (coming soon)",
+    "moreLabel": "More sign-in options (coming soon)",
+    "appleSoon": "Sign in with Apple is coming soon. Please use Google or your email.",
+    "moreSoon": "More sign-in options are coming soon. Please use Google or your email.",
+    "invalidEmail": "Please enter a valid email address.",
+    "sendFailed": "We couldn't send the code. Please try again.",
+    "newCodeSent": "We've sent a new code.",
+    "enterCode": "Enter the {length}-digit code from the email.",
+    "codeFailed": "That code didn't work. Please try again.",
+    "googleFailed": "Google sign-in failed. Please try again.",
+    "googleContinue": "Continue with Google",
+    "googleNotConfigured": "Google sign-in is not configured",
+    "googleLoadFailed": "Google sign-in couldn't load. Check your connection and refresh.",
+    "codeGroup": "{length}-digit code",
+    "digit": "Digit {n} of {length}"
+  },
+  "capsuleForm": {
+    "titleStart": "Let's Create Your",
+    "titleAccent": "Capsule",
+    "intro": "Tell us about your event and keep every memory together.",
+    "nameLabel": "Event name",
+    "namePlaceholder": "Event Name",
+    "dateLabel": "Event date",
+    "datePlaceholder": "Event Date",
+    "submit": "Create Event Capsule",
+    "creating": "Creating your capsule…",
+    "footer": "Let's make your memories timeless!",
+    "nameRequired": "Please enter an event name.",
+    "dateRequired": "Please choose the event date.",
+    "dateInvalid": "Please choose a valid event date.",
+    "createFailed": "Couldn't create the capsule. Please try again.",
+    "network": "We couldn't reach the server. Please try again."
+  }
+}

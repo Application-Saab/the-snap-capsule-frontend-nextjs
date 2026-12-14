@@ -2,21 +2,25 @@ import Image from "next/image";
 import { HOW_IT_WORKS } from "../data";
 import { Section, ViewAllDetails } from "../shared";
 import "./HowItWorks.css";
+import { useMessages } from "../../../lib/locale";
 
 export default function HowItWorks() {
+  const { howItWorks } = useMessages();
   return (
     <Section id="how-it-works">
       <div className="how-it-works">
         <div className="how-it-works__head">
-          <h2 className="how-it-works__title">How It Works</h2>
+          <h2 className="how-it-works__title">{howItWorks.title}</h2>
           <p className="how-it-works__subtitle">
-            See how easy it is to create, share &amp; relive your memories.
+            {howItWorks.subtitle}
           </p>
         </div>
         <ol className="how-it-works__list">
-          {HOW_IT_WORKS.map((s) => (
+          {HOW_IT_WORKS.map((step, i) => {
+            const s = { ...step, ...howItWorks.steps[i] };
+            return (
             <li
-              key={s.title}
+              key={i}
               className="how-it-works__step"
               style={{ backgroundColor: s.bg }}
             >
@@ -31,7 +35,8 @@ export default function HowItWorks() {
               <p className="how-it-works__step-text">{s.text}</p>
               <span className="how-it-works__bar" aria-hidden />
             </li>
-          ))}
+            );
+          })}
         </ol>
         <ViewAllDetails className="how-it-works__view-all" />
       </div>
