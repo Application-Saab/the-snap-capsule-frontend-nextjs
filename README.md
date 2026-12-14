@@ -76,6 +76,8 @@ One page per country market, plus an international page, all from **one template
 | `/in` | India | English | INR | `en-IN` |
 | `/us` | United States | English | USD | `en-US` |
 | `/gb` | United Kingdom | English | GBP (incl. VAT) | `en-GB` |
+| `/au` | Australia | English | AUD (incl. GST) | `en-AU` |
+| `/ca` | Canada | English | CAD | `en-CA` |
 | `/ae` | United Arab Emirates | English | AED | `en-AE` |
 
 - **Prices:** each plan's `prices` in `components/landing/data.js`, per currency. A market shows **its own currency once that currency has a price there**, and the INR price until then. Only add prices you really charge.

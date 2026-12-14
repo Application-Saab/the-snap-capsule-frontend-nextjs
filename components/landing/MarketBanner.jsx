@@ -3,7 +3,7 @@ import { useState } from "react";
 import { trackEvent } from "../../lib/analytics";
 import { rememberMarket } from "../../lib/markets";
 
-const CURRENCY_SYMBOL = { INR: "₹", USD: "$", GBP: "£", AED: "AED", EUR: "€" };
+const CURRENCY_SYMBOL = { INR: "₹", USD: "$", GBP: "£", AUD: "A$", CAD: "C$", AED: "AED", EUR: "€" };
 
 /**
  * "Visiting from India? See prices in ₹" banner, shown when the visitor's
