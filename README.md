@@ -68,11 +68,11 @@ POST /api/internal/create-event-capsule        (signed in by the sc_session cook
 
 ## Country pages (markets)
 
-One page per country market, plus an international page, all from **one template** (`components/landing/LandingPage`) and **one list** (`lib/markets.js`):
+One page per country market, plus the default English page at `/`, all from **one template** (`components/landing/LandingPage`) and **one list** (`lib/markets.js`):
 
 | Address | Market | Page language | Currency | hreflang |
 |---|---|---|---|---|
-| `/` | International | English | USD | `x-default` |
+| `/` | English (default, shown as "English" in the selector) | English | INR | `x-default`, `en` |
 | `/in` | India | English | INR | `en-IN` |
 | `/us` | United States | English | USD | `en-US` |
 | `/gb` | United Kingdom | English | GBP (incl. VAT) | `en-GB` |
@@ -85,7 +85,7 @@ One page per country market, plus an international page, all from **one template
 | `/it` | Italia | Italian | EUR (IVA inclusa) | `it-IT`, `it` |
 | `/jp` | 日本 | Japanese | JPY (税込) | `ja-JP`, `ja` |
 
-The international page also carries `en`, so a reader of any other English-speaking country lands there.
+`/` is the default: English with ₹ prices. It also carries `x-default` and `en`, so searchers from any country without its own page land there.
 
 - **Prices:** each plan's `prices` in `components/landing/data.js`, per currency. A market shows **its own currency once that currency has a price there**, and the INR price until then. Only add prices you really charge.
 - **SEO:** every market page has its own canonical URL, `<html lang>`, Open Graph locale, product structured data in its currency, and `hreflang` links to all the others (also in `/sitemap.xml`). The footer links every market, so crawlers find them all.

@@ -8,7 +8,7 @@ import { MARKETS, rememberMarket } from "../lib/markets";
 const flagSrc = (market) => `/flags/${market.flag}.svg`;
 
 // Country selector in the header: each option is a link to that market's
-// page (/, /in, /us, /gb, /ae; see lib/markets.js). The choice is remembered
+// page (/ = English, /in, /de, /jp…; see lib/markets.js). The choice is remembered
 // (sc_market cookie) so "/" opens it next time, and counted in Google
 // Analytics as market_change.
 export default function MarketSwitcher({ className = "" }) {
@@ -107,7 +107,7 @@ export default function MarketSwitcher({ className = "" }) {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={flagSrc(m)} alt="" width={20} height={14} className="h-[14px] w-5 shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_rgba(0,0,0,0.08)]" />
                     <span className="flex-1">{m.name}</span>
-                    <span className="font-inter text-[11px] text-black/40">{m.currency}</span>
+                    {m.country ? <span className="font-inter text-[11px] text-black/40">{m.currency}</span> : null}
                     {selected ? (
                       <svg viewBox="0 0 24 24" className="h-4 w-4 text-brand" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
                         <path d="M5 12l5 5 9-10" strokeLinecap="round" strokeLinejoin="round" />
