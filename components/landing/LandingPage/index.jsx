@@ -18,7 +18,7 @@ import AboutCapsule from "../AboutCapsule";
 import Faq from "../Faq";
 import Footer from "../Footer";
 import MarketBanner from "../MarketBanner";
-import { SITE, absoluteUrl } from "../../../lib/site";
+import { absoluteUrl } from "../../../lib/site";
 import { marketAlternates } from "../../../lib/markets";
 
 
@@ -26,7 +26,7 @@ import { marketAlternates } from "../../../lib/markets";
 // frame 10750:5359. Section order matches the design top to bottom.
 // One template for every market page ("/", /in, /us, /gb, /ae): props come
 // from landingPageProps (lib/landing.js).
-export default function LandingPage({ market, suggested, jsonLd, robots, user }) {
+export default function LandingPage({ market, messages, suggested, jsonLd, robots, user }) {
   const router = useRouter();
   // Signed-in user from getServerSideProps; updated after signing in in the popup.
   const [currentUser, setCurrentUser] = useState(user);
@@ -84,12 +84,13 @@ export default function LandingPage({ market, suggested, jsonLd, robots, user })
     <>
       <Seo
         path={market.path}
-        title={market.short ? `${SITE.title} ${market.short}` : SITE.title}
+        title={market.short ? `${messages.meta.title} ${market.short}` : messages.meta.title}
+        description={messages.meta.description}
         robots={robots}
         jsonLd={jsonLd}
         alternates={marketAlternates(absoluteUrl)}
         ogLocale={market.ogLocale}
-        imageAlt="Snap Capsule app showing a shared family event gallery"
+        imageAlt={messages.meta.imageAlt}
       />
       <Header />
       <MarketBanner current={market} suggested={suggested} />

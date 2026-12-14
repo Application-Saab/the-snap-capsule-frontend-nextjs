@@ -79,13 +79,30 @@ One page per country market, plus an international page, all from **one template
 | `/au` | Australia | English | AUD (incl. GST) | `en-AU` |
 | `/ca` | Canada | English | CAD | `en-CA` |
 | `/ae` | United Arab Emirates | English | AED | `en-AE` |
+| `/de` | Deutschland | German | EUR (inkl. MwSt.) | `de-DE`, `de` |
+| `/fr` | France | French | EUR (TTC) | `fr-FR`, `fr` |
+| `/es` | España | Spanish | EUR (IVA incluido) | `es-ES`, `es` |
+| `/it` | Italia | Italian | EUR (IVA inclusa) | `it-IT`, `it` |
+| `/jp` | 日本 | Japanese | JPY (税込) | `ja-JP`, `ja` |
+
+The international page also carries `en`, so a reader of any other English-speaking country lands there.
 
 - **Prices:** each plan's `prices` in `components/landing/data.js`, per currency. A market shows **its own currency once that currency has a price there**, and the INR price until then. Only add prices you really charge.
 - **SEO:** every market page has its own canonical URL, `<html lang>`, Open Graph locale, product structured data in its currency, and `hreflang` links to all the others (also in `/sitemap.xml`). The footer links every market, so crawlers find them all.
 - **Choosing a market:** the header's country selector links to each page. The choice is saved in the `sc_market` cookie, and `/` then opens that page directly.
 - **No IP redirects:** search engines must see every page, so nobody is redirected by location. Instead, a visitor whose country has its own page (looked up from the IP with the offline `geoip-country` list; the IP isn't stored) sees a banner: "Visiting from India? See prices in ₹ on our India page". "Stay here" or "Go to …" saves the choice.
 - **Dates** follow the market (5 December 2026 / December 5, 2026). The capsule page uses the saved market.
-- **Adding a market:** add an entry to `MARKETS` in `lib/markets.js`, its flag in `public/flags/`, and its currency to each plan's `prices`. A market in a new language (e.g. `/de`) needs the page text translated first: an English page marked as German hurts SEO.
+- **Adding a market:** add an entry to `MARKETS` in `lib/markets.js`, its flag in `public/flags/`, and its currency to each plan's `prices`. A market in a new language needs a `locales/<language>.json` first (see below): an English page marked as German hurts SEO.
+
+### Page text and translations
+
+All landing-page and popup text lives in `locales/`, one file per language: `en.json` (the source), `de.json`, `fr.json`, `es.json`, `it.json`, `ja.json`. Images, links and prices stay in `components/landing/data.js`, and lists in both files are in the same order.
+
+- **Changing or adding text:** edit `en.json`, then make the same change in each other file, keeping the keys, the order of list items, and placeholders such as `{country}` or `{length}` exactly as they are. "Snap Capsule" and "Event Capsule" are never translated.
+- **Check before every commit:** `npm run i18n:check` lists any missing or extra key, a list with a different length, empty text or a changed placeholder.
+- **A text not translated yet** shows in English on that page (each language is merged over English), so the page never breaks, but translate it before release.
+- Only the page's own language is sent to the browser. Components read text with `useMessages()` from `lib/locale.js`; `fmt(text, { name })` in `lib/i18n.js` fills placeholders. The weblink gallery page stays in English for now.
+- Title Case in the hero and plan names is English-only CSS (`:lang(en)`); other languages use the case written in their file.
 - **Country data:** `geoip-country` uses MaxMind's GeoLite2 data ("This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com"). Refresh it with `npm update geoip-country` every month or two.
 
 ## Google Analytics

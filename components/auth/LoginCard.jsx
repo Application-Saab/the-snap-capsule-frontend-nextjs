@@ -3,6 +3,8 @@ import GoogleSignInButton from "./GoogleSignInButton";
 import OtpInput from "./OtpInput";
 import { withVisitorId } from "../../lib/visitor";
 import { trackEvent } from "../../lib/analytics";
+import { fmt } from "../../lib/i18n";
+import { useMessages } from "../../lib/locale";
 
 const RESEND_FALLBACK_SECONDS = 60;
 // The backend says how long its codes are (codeLength); 4 until it does.
@@ -18,6 +20,7 @@ const DEFAULT_CODE_LENGTH = 4;
  * @param onSignedIn called with the signed-in user ({ id, email, name, ... })
  */
 export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
+  const { login: t } = useMessages();
   const finish = (user) => {
     if (onSignedIn) onSignedIn(user || null);
   };
@@ -60,7 +63,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
     if (event) event.preventDefault();
     const trimmed = email.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      setError("Please enter a valid email address.");
+      setError(t.invalidEmail);
       return;
     }
     const isResend = step === "code";
@@ -73,7 +76,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
         if (data.retryAfter) setResendIn(Number(data.retryAfter));
         // Cooldown means a code was already sent: let the user enter it.
         if (data.code === "OTP_COOLDOWN") setStep("code");
-        throw new Error(data.message || "We couldn't send the code. Please try again.");
+        throw new Error(data.message || t.sendFailed);
       }
       setEmail(data.email || trimmed);
       setCode("");
@@ -81,7 +84,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
       setStep("code");
       setResendIn(Number(data.resendAfterSeconds) || RESEND_FALLBACK_SECONDS);
       if (isResend) {
-        setInfo("We've sent a new code.");
+        setInfo(t.newCodeSent);
         if (codeInput.current) codeInput.current.focus();
       }
     } catch (err) {
@@ -94,7 +97,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
   async function verifyCode(event) {
     event.preventDefault();
     if (code.length !== codeLength) {
-      setError(`Enter the ${codeLength}-digit code from the email.`);
+      setError(fmt(t.enterCode, { length: codeLength }));
       return;
     }
     setBusy("verify");
@@ -104,7 +107,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
       const { ok, data } = await post("/api/auth/email/verify-otp", { email, code });
       if (!ok) {
         if (data.code === "OTP_EXPIRED" || data.code === "OTP_TOO_MANY_ATTEMPTS") setResendIn(0);
-        throw new Error(data.message || "That code didn't work. Please try again.");
+        throw new Error(data.message || t.codeFailed);
       }
       trackEvent("login", { method: "email" });
       finish(data.user);
@@ -122,7 +125,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
   function comingSoon(option) {
     trackEvent("login_option_click", { option });
     setError("");
-    setInfo(option === "apple" ? "Sign in with Apple is coming soon. Please use Google or your email." : "More sign-in options are coming soon. Please use Google or your email.");
+    setInfo(option === "apple" ? t.appleSoon : t.moreSoon);
   }
 
   async function handleGoogleCredential(credential) {
@@ -130,7 +133,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
     setError("");
     try {
       const { ok, data } = await post("/api/auth/google", { credential });
-      if (!ok) throw new Error(data.message || "Google sign-in failed. Please try again.");
+      if (!ok) throw new Error(data.message || t.googleFailed);
       trackEvent("login", { method: "google" });
       finish(data.user);
     } catch (err) {
@@ -141,14 +144,14 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
 
   const resendLabel =
     resendIn > 0
-      ? `Resend Code in ${Math.floor(resendIn / 60)}:${String(resendIn % 60).padStart(2, "0")}`
-      : "Resend Code";
+      ? fmt(t.resendIn, { time: `${Math.floor(resendIn / 60)}:${String(resendIn % 60).padStart(2, "0")}` })
+      : t.resend;
 
   const status = (
     <div className="relative mt-3 min-h-[20px] text-center font-inter text-[13px]" role="status" aria-live="polite">
       {error ? <span className="text-danger">{error}</span> : null}
       {!error && info ? <span className="text-black/60">{info}</span> : null}
-      {!error && busy === "google" ? <span className="text-brand">Signing you in…</span> : null}
+      {!error && busy === "google" ? <span className="text-brand">{t.signingIn}</span> : null}
     </div>
   );
 
@@ -163,30 +166,30 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
       {step === "email" ? (
         <>
           <div className="relative text-center">
-            <p className="font-inter text-[16px] font-medium text-[#6d6a9c]">Welcome to{" "}
+            <p className="font-inter text-[16px] font-medium text-[#6d6a9c]">{t.welcome}{" "}
               <span className="notranslate" translate="no">
                 Snap Capsule
               </span>
             </p>
             <h1 id={headingId} className="mt-1 font-poppins text-[34px] font-bold leading-tight text-brand-ink">
-              Get{" "}
+              {t.getStarted}{" "}
               <span className="relative inline-block text-brand">
-                Started
+                {t.getStartedAccent}
                 <Underline />
               </span>
             </h1>
-            <p className="mt-3 font-inter text-[16px] text-[#6d6a9c]">Login with your email address</p>
+            <p className="mt-3 font-inter text-[16px] text-[#6d6a9c]">{t.emailIntro}</p>
           </div>
 
           <form className="relative mt-6" onSubmit={sendCode} noValidate>
             <label htmlFor="login-email" className="sr-only">
-              Email address
+              {t.emailLabel}
             </label>
             <input
               id="login-email"
               type="email"
               inputMode="email"
-              placeholder="Enter Your Email"
+              placeholder={t.emailPlaceholder}
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -198,7 +201,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
               disabled={busy !== null}
               className="mt-5 flex h-[50px] w-full items-center justify-center gap-2 rounded-[10px] bg-brand font-inter text-[18px] font-bold text-white shadow-[0_4px_10px_rgba(151,83,140,0.25)] transition hover:bg-[#82467a] disabled:opacity-60"
             >
-              {busy === "send" ? "Sending code…" : <>Get OTP <span aria-hidden>→</span></>}
+              {busy === "send" ? t.sendingCode : <>{t.getOtp} <span aria-hidden>→</span></>}
             </button>
           </form>
 
@@ -206,7 +209,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
 
           <div className="relative mt-1 flex items-center gap-3 font-inter text-[13px] text-black/40" aria-hidden>
             <span className="h-px flex-1 bg-black/10" />
-            OR
+            {t.or}
             <span className="h-px flex-1 bg-black/10" />
           </div>
 
@@ -216,7 +219,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
               onClick={() => trackEvent("login_option_click", { option: "google" })}
               disabled={busy !== null}
             />
-            <ComingSoonCircle label="Sign in with Apple (coming soon)" onClick={() => comingSoon("apple")}>
+            <ComingSoonCircle label={t.appleLabel} onClick={() => comingSoon("apple")}>
               <svg viewBox="0 0 24 24" className="h-7 w-7 text-[#1677ff]" aria-hidden>
                 <path
                   fill="currentColor"
@@ -224,7 +227,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
                 />
               </svg>
             </ComingSoonCircle>
-            <ComingSoonCircle label="More sign-in options (coming soon)" onClick={() => comingSoon("more")}>
+            <ComingSoonCircle label={t.moreLabel} onClick={() => comingSoon("more")}>
               <span className="flex gap-[3px]" aria-hidden>
                 {[0, 1, 2, 3].map((i) => (
                   <span key={i} className="h-[6px] w-[6px] rounded-full bg-black/25" />
@@ -236,21 +239,21 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
       ) : (
         <>
           <div className="relative text-center">
-            <p className="font-inter text-[16px] font-medium text-[#6d6a9c]">Welcome to{" "}
+            <p className="font-inter text-[16px] font-medium text-[#6d6a9c]">{t.welcome}{" "}
               <span className="notranslate" translate="no">
                 Snap Capsule
               </span>
             </p>
             <h1 id={headingId} className="mt-1 font-poppins text-[32px] font-bold leading-tight text-brand-ink">
               <span className="relative inline-block">
-                Verification
+                {t.verification}
                 <Underline />
               </span>
             </h1>
             <p className="mt-4 font-inter text-[15px] leading-[21px] text-[#6d6a9c]">
-              Check your email, we have sent you
+              {t.checkEmail}
               <br />
-              an OTP to <strong className="break-all font-semibold text-brand">{email}</strong>
+              {t.otpTo} <strong className="break-all font-semibold text-brand">{email}</strong>
             </p>
           </div>
 
@@ -273,7 +276,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
                 disabled={resendIn > 0 || busy !== null}
                 className="font-inter text-[12px] font-medium text-black underline underline-offset-2 disabled:text-black/40 disabled:no-underline"
               >
-                {busy === "send" ? "Sending…" : resendLabel}
+                {busy === "send" ? t.sending : resendLabel}
               </button>
             </div>
 
@@ -284,18 +287,18 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
               disabled={busy !== null || code.length !== codeLength}
               className="mt-2 flex h-[50px] w-full items-center justify-center gap-2 rounded-[10px] bg-brand font-inter text-[18px] font-bold uppercase text-white shadow-[0_4px_10px_rgba(151,83,140,0.25)] transition hover:bg-[#82467a] disabled:opacity-60"
             >
-              {busy === "verify" ? "Verifying…" : <>Continue <span aria-hidden>→</span></>}
+              {busy === "verify" ? t.verifying : <>{t.continue} <span aria-hidden>→</span></>}
             </button>
           </form>
         </>
       )}
 
       <ul className="relative mt-6 flex items-center justify-center gap-3 font-inter text-[11px] text-brand">
-        <TrustItem icon="shield">Secure Login</TrustItem>
+        <TrustItem icon="shield">{t.secure}</TrustItem>
         <span className="h-3 w-px bg-brand/30" aria-hidden />
-        <TrustItem icon="bolt">Fast &amp; Easy</TrustItem>
+        <TrustItem icon="bolt">{t.fast}</TrustItem>
         <span className="h-3 w-px bg-brand/30" aria-hidden />
-        <TrustItem icon="headset">24/7 Support</TrustItem>
+        <TrustItem icon="headset">{t.support}</TrustItem>
       </ul>
     </section>
   );

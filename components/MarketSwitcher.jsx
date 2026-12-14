@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { trackEvent } from "../lib/analytics";
+import { fmt } from "../lib/i18n";
 import { useLocale } from "../lib/locale";
 import { MARKETS, rememberMarket } from "../lib/markets";
 
@@ -11,7 +12,7 @@ const flagSrc = (market) => `/flags/${market.flag}.svg`;
 // (sc_market cookie) so "/" opens it next time, and counted in Google
 // Analytics as market_change.
 export default function MarketSwitcher({ className = "" }) {
-  const { market } = useLocale();
+  const { market, messages } = useLocale();
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const listRef = useRef(null);
@@ -71,7 +72,7 @@ export default function MarketSwitcher({ className = "" }) {
         aria-haspopup="true"
         aria-expanded={open}
         aria-controls={listId}
-        aria-label={`Country: ${market.name}. Change country`}
+        aria-label={fmt(messages.market.selectorLabel, { country: market.name })}
         className="flex h-9 max-w-[170px] items-center gap-1.5 rounded-full border border-brand/30 bg-white pl-2 pr-2 font-inter text-[13px] font-medium text-brand-ink outline-none transition hover:border-brand focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/20 sm:max-w-[230px]"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -83,7 +84,7 @@ export default function MarketSwitcher({ className = "" }) {
       </button>
 
       {open ? (
-        <nav aria-label="Choose your country">
+        <nav aria-label={messages.market.chooseCountry}>
           <ul
             ref={listRef}
             id={listId}
@@ -98,7 +99,7 @@ export default function MarketSwitcher({ className = "" }) {
                     href={m.path}
                     onClick={() => choose(m)}
                     aria-current={selected ? "page" : undefined}
-                    hrefLang={m.hreflang === "x-default" ? undefined : m.hreflang}
+                    hrefLang={m.lang === "en" ? undefined : m.lang}
                     className={`flex items-center gap-2.5 px-3 py-2 font-inter text-[14px] text-brand-ink outline-none hover:bg-brand/10 focus-visible:bg-brand/10 ${
                       selected ? "font-semibold" : ""
                     }`}

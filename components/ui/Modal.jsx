@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useMessages } from "../../lib/locale";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -11,6 +12,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabi
  *                   the first input again
  */
 export default function Modal({ open, onClose, labelledBy, focusKey, children }) {
+  const closeLabel = useMessages().common.close;
   const dialogRef = useRef(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -79,7 +81,7 @@ export default function Modal({ open, onClose, labelledBy, focusKey, children })
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={closeLabel}
           className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-black/60 transition hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
         >
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>

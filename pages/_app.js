@@ -20,9 +20,9 @@ export default function App({ Component, pageProps }) {
   useEffect(() => {
     registerVisitor();
   }, []);
-  // LocaleProvider: the page's market (lib/markets.js) for prices and dates.
+  // LocaleProvider: the page's market (lib/markets.js) and text (locales/*.json).
   return (
-    <LocaleProvider market={pageProps.market}>
+    <LocaleProvider market={pageProps.market} messages={pageProps.messages}>
       {/* Google Analytics 4 (lib/analytics.js); off when there's no Measurement ID. */}
       {GA_ID ? (
         <>
