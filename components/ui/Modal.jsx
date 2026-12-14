@@ -53,11 +53,20 @@ export default function Modal({ open, onClose, labelledBy, focusKey, children })
   }, [open]);
 
   // Focus the first text field on open and whenever the content changes step.
+  // On touch screens (phones, tablets) focusing a text field opens the
+  // on-screen keyboard, and while it's open Chrome won't show its Google
+  // account sheet (One Tap). There the popup itself gets focus instead, so
+  // screen readers still start inside it, and the keyboard opens only when
+  // the visitor taps the email field.
   useEffect(() => {
     if (!open) return undefined;
     const timer = setTimeout(() => {
-      const first = dialogRef.current && dialogRef.current.querySelector('input[type="email"], input[type="text"]');
-      if (first && !first.disabled) first.focus();
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      const touch = typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches;
+      const first = dialog.querySelector('input[type="email"], input[type="text"]');
+      if (!touch && first && !first.disabled) first.focus();
+      else dialog.focus({ preventScroll: true });
     }, 0);
     return () => clearTimeout(timer);
   }, [open, focusKey]);
@@ -76,7 +85,8 @@ export default function Modal({ open, onClose, labelledBy, focusKey, children })
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledBy}
-        className="relative w-full max-w-[420px]"
+        tabIndex={-1}
+        className="relative w-full max-w-[420px] outline-none"
       >
         <button
           type="button"
