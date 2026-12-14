@@ -24,3 +24,37 @@
     text-align: center;
     margin: 0px 40px
 }
+/* Shine on the Create Capsule buttons: a soft white band, tilted 30°, sweeps
+   left to right every 3 s (Hora uses 1.5 s; slowed down on request). Like the "Create Invite" button on
+   horaservices.com/wonderland (.create-invite-btn-landing::before, shimmer). */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -150%;
+  width: 20%;
+  height: 300%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(30deg);
+  animation: btn-shine 3s ease 0.07s infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+/* Text and arrow above the streak, like the original. */
+.btn-shine > * {
+  position: relative;
+}
+@keyframes btn-shine {
+  0% { left: -150%; }
+  50% { left: 100%; }
+  100% { left: 150%; }
+}
+/* No moving shine for people who turned off animations on their device. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::before { animation: none; display: none; }
+}

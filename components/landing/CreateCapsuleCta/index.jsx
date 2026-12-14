@@ -22,7 +22,7 @@ export default function CreateCapsuleCta({ onCreateCapsule }) {
           <p className="create-capsule__text">
             {createCta.text}
           </p>
-          <PrimaryButton href="#plans" onClick={onCreateCapsule} className="create-capsule__cta">
+          <PrimaryButton href="#plans" onClick={onCreateCapsule} className="create-capsule__cta" shine>
             {createCta.cta}
           </PrimaryButton>
         </div>
