@@ -43,7 +43,7 @@ export default function Hero({ onCreateCapsule }) {
             </div>
           </div>
 
-          <PrimaryButton href="#plans" onClick={onCreateCapsule} icon={<ChevronRight />} className="hero__cta">
+          <PrimaryButton href="#plans" onClick={onCreateCapsule} icon={<ChevronRight />} className="hero__cta" shine>
             {hero.cta}
           </PrimaryButton>
         </div>
