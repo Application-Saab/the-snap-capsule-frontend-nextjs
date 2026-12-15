@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "title": "Wedding Photo Sharing App with QR Code & Selfie Search | Snap Capsule",
+    "description": "One private album for every haldi, mehendi, sangeet and reception photo. Guests add theirs by scanning a QR code and find their own with a selfie. From ₹199/year.",
+    "productDescription": "A private online album for Indian weddings and family events: guests add photos by scanning a QR code, AI face recognition sorts them, and selfie search shows each guest the photos they appear in."
+  },
+  "hero": {
+    "text": "One private album for all your wedding and family-function photos. Guests scan a QR code to add theirs and find their own with a selfie."
+  },
+  "about": {
+    "title": "The photo-sharing app for Indian weddings and family celebrations",
+    "intro": [
+      "Snap Capsule is a private photo-sharing app for Indian weddings and family celebrations. The host signs in and creates an Event Capsule, puts its QR code at the venue or shares the link on WhatsApp, and guests add the photos they took by scanning the code. No more chasing pictures across WhatsApp groups, Google Drive links and phone galleries.",
+      "AI face recognition sorts the photos by face, and selfie search lets every guest take one selfie to see the photos they appear in. Haldi, mehendi, sangeet, baraat, wedding and reception can each have their own album inside the same capsule, so the whole celebration stays together and easy to relive."
+    ],
+    "keywords": [
+      "Wedding photo sharing app India",
+      "Haldi & mehendi photo albums",
+      "Sangeet & reception photos",
+      "QR code photo sharing for weddings",
+      "Selfie search for event photos",
+      "Birthday & family function photos"
+    ]
+  },
+  "local": {
+    "services": {
+      "eyebrow": "Everything in one capsule",
+      "title": "All Snap Capsule services",
+      "intro": "Everything you and your guests get with every Event Capsule, for weddings, family functions and every other celebration.",
+      "groups": [
+        {
+          "title": "For the host",
+          "items": [
+            {
+              "name": "Private Event Capsule",
+              "text": "Your own private space for the event (a private host locker). Only people with your link or QR code can join."
+            },
+            {
+              "name": "Albums for every function",
+              "text": "Create separate galleries for haldi, mehendi, sangeet, wedding and reception inside one capsule."
+            },
+            {
+              "name": "QR code and link sharing",
+              "text": "Print your QR code with ready-made templates for the venue, or share the link on WhatsApp, SMS and social media."
+            },
+            {
+              "name": "Uploads from every guest",
+              "text": "Every guest can add photos to the same capsule, up to 1,500 photos per capsule."
+            },
+            {
+              "name": "Photos and videos",
+              "text": "Collect photos, and videos too with the Photos & Videos plan."
+            },
+            {
+              "name": "Free demo",
+              "text": "Try every feature first, with full access and no credit card."
+            }
+          ]
+        },
+        {
+          "title": "For guests",
+          "items": [
+            {
+              "name": "Upload by scanning a QR code",
+              "text": "Scan the code or open the link and add photos, videos and messages from the phone. No app to download."
+            },
+            {
+              "name": "Selfie search",
+              "text": "Take one selfie to see every photo you appear in."
+            },
+            {
+              "name": "AI face recognition",
+              "text": "Faces in every photo are recognised and tagged automatically."
+            },
+            {
+              "name": "My Photos album",
+              "text": "Your photos are sorted into your own My Photos album automatically."
+            },
+            {
+              "name": "Like and comment",
+              "text": "React to other guests' photos and be part of the celebration."
+            },
+            {
+              "name": "Download and share",
+              "text": "Save the photos you want and share them with family and friends."
+            }
+          ]
+        }
+      ],
+      "plansTitle": "Plans in rupees"
+    },
+    "functions": {
+      "eyebrow": "Built for Indian celebrations",
+      "title": "One capsule for every function",
+      "intro": "Indian weddings run over several days, with hundreds of guests and thousands of photos. Give each function its own album inside one Event Capsule, so every photo lands in the right place.",
+      "items": [
+        {
+          "name": "Haldi",
+          "text": "Turmeric, laughter and candid close-ups from family and friends."
+        },
+        {
+          "name": "Mehendi",
+          "text": "Every hand, every design and every song, in one album."
+        },
+        {
+          "name": "Sangeet",
+          "text": "Performances and dance-floor moments from every guest's phone. Add videos with the Photos & Videos plan."
+        },
+        {
+          "name": "Baraat & wedding",
+          "text": "The procession and the pheras, seen from all sides, not just the photographer's."
+        },
+        {
+          "name": "Reception",
+          "text": "Stage photos with every family group. Each guest finds theirs in seconds with a selfie."
+        },
+        {
+          "name": "Family functions",
+          "text": "Birthdays, namkaran, griha pravesh, godh bharai, anniversaries, college fests and office events too."
+        }
+      ]
+    },
+    "whatsapp": {
+      "title": "WhatsApp group vs Snap Capsule",
+      "subtitle": "Why families are moving wedding photos out of WhatsApp groups.",
+      "headers": [
+        "",
+        "WhatsApp group",
+        "Snap Capsule"
+      ],
+      "rows": [
+        [
+          "Finding your photos",
+          "Scroll through thousands of messages",
+          "Take a selfie and see the photos you're in"
+        ],
+        [
+          "Organisation",
+          "Every function mixed in one long chat",
+          "A separate album for haldi, mehendi, sangeet and more"
+        ],
+        [
+          "Adding photos",
+          "Everyone has to be added to the group first",
+          "Guests scan the event's QR code and upload"
+        ],
+        [
+          "Phone numbers",
+          "Everyone in the group sees everyone's number",
+          "No group to join, no numbers on show"
+        ],
+        [
+          "Phone storage",
+          "Every photo downloads to every phone",
+          "Photos stay in the online album; download only the ones you want"
+        ],
+        [
+          "Later on",
+          "Photos get lost when chats are cleared or phones change",
+          "Everything stays together in your private capsule"
+        ]
+      ]
+    }
+  },
+  "faq": {
+    "items": [
+      {
+        "q": "What is Snap Capsule?",
+        "a": "Snap Capsule is a private photo-sharing app for Indian weddings and family celebrations. The host creates an Event Capsule, guests add their photos by scanning its QR code, AI face recognition sorts the photos by face, and selfie search shows every guest the photos they appear in."
+      },
+      {
+        "q": "What services does Snap Capsule include?",
+        "a": "For the host: a private Event Capsule, separate albums for each function, a QR code with print-ready templates and a shareable link, uploads from every guest (up to 1,500 photos), videos with the Photos & Videos plan, and a free demo. For guests: upload by scanning a QR code, selfie search, AI face recognition, a My Photos album sorted automatically, likes and comments, and downloads."
+      },
+      {
+        "q": "Is Snap Capsule available in India?",
+        "a": "Yes. Snap Capsule works on any phone or computer in India, with prices in rupees: ₹199 a year for Photos Only and ₹399 a year for Photos & Videos. Each plan includes one Event Capsule with up to 1,500 photos. You can try the free demo first, no credit card needed."
+      },
+      {
+        "q": "How do I collect wedding photos from all my guests?",
+        "a": "Sign in and create an Event Capsule for the wedding. Print its QR code for the welcome board or table cards, and share the link on WhatsApp before the functions. Guests scan the code and upload the photos they took, and everyone can then find their own photos with a selfie."
+      },
+      {
+        "q": "Do guests need to download an app?",
+        "a": "No app download is needed. Guests scan the QR code with their phone camera, or open the link you shared, and add their photos from the browser."
+      },
+      {
+        "q": "Can I make separate albums for haldi, mehendi, sangeet and reception?",
+        "a": "Yes. Each function can have its own album inside the same Event Capsule, so photos from every day of the wedding stay organised and easy to find."
+      },
+      {
+        "q": "How does selfie search work?",
+        "a": "A guest takes one selfie, and Snap Capsule's face recognition finds every photo in the capsule that they appear in. Face recognition also sorts all the photos into albums by face, so nobody has to scroll through thousands of pictures."
+      },
+      {
+        "q": "What can guests do in a Snap Capsule?",
+        "a": "Guests can upload photos, videos and messages, take a selfie to find the photos they appear in, see their own My Photos album, like and comment on other guests' photos, and download and share the photos they want."
+      },
+      {
+        "q": "Can I get a QR code to print for the venue?",
+        "a": "Yes. Every capsule has its own QR code, with ready-made templates you can print for the welcome board, table cards or a standee. You can also share the same capsule as a link on WhatsApp, SMS or social media."
+      },
+      {
+        "q": "What is the My Photos album?",
+        "a": "Snap Capsule's face recognition tags the faces in every photo and automatically sorts the photos you appear in into your own My Photos album, so you never have to search for yourself."
+      },
+      {
+        "q": "Is Snap Capsule better than a WhatsApp group for wedding photos?",
+        "a": "For a big wedding, usually yes. In a WhatsApp group, photos from every function mix in one long chat, every photo downloads to every phone and everyone sees each other's numbers. In Snap Capsule, each function has its own album, guests upload by scanning a QR code, and selfie search finds their photos."
+      },
+      {
+        "q": "Is my wedding album private?",
+        "a": "Yes. Every event gets its own private capsule, and only people with your link or QR code can join. As the host, you keep control of the capsule."
+      },
+      {
+        "q": "Can guests upload videos too?",
+        "a": "Yes, with the Photos & Videos plan (₹399 a year). The Photos Only plan (₹199 a year) is for pictures."
+      },
+      {
+        "q": "Which events can I use it for?",
+        "a": "Any celebration where people take photos: weddings and engagements, haldi, mehendi and sangeet, receptions, birthdays, namkaran, griha pravesh, godh bharai and baby showers, anniversaries, college fests, office and corporate events, and family trips and vacations."
+      },
+      {
+        "q": "Can I download and share the photos?",
+        "a": "Yes. You and your guests can like, share and download photos from the capsule and relive the celebration together."
+      }
+    ]
+  }
+}
