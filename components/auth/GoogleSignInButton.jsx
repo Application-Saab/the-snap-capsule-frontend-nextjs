@@ -4,6 +4,9 @@ import { useMessages } from "../../lib/locale";
 
 const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
+// Google Identity Services script (also preloaded by the landing page).
+export const GSI_SRC = "https://accounts.google.com/gsi/client";
+
 // Google's library is set up once per page (setting it up again can close an
 // open account chooser). Its answer goes to whichever button is on screen.
 let initialized = false;
@@ -29,7 +32,6 @@ export default function GoogleSignInButton({ onCredential, onClick, disabled = f
   const holder = useRef(null);
   const callbackRef = useRef(onCredential);
   const clickRef = useRef(onClick);
-  const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const prompted = useRef(false);
 
@@ -65,7 +67,6 @@ export default function GoogleSignInButton({ onCredential, onClick, disabled = f
         if (clickRef.current) clickRef.current();
       },
     });
-    setReady(true);
     // render() runs several times (script load, React effect); show One Tap once.
     if (oneTap && !prompted.current) {
       prompted.current = true;
@@ -94,7 +95,7 @@ export default function GoogleSignInButton({ onCredential, onClick, disabled = f
   return (
     <>
       <Script
-        src="https://accounts.google.com/gsi/client"
+        src={GSI_SRC}
         strategy="afterInteractive"
         onLoad={render}
         onReady={render}
@@ -106,8 +107,13 @@ export default function GoogleSignInButton({ onCredential, onClick, disabled = f
         }`}
         title={failed ? t.googleLoadFailed : t.googleContinue}
       >
-        {!ready ? <GoogleMark className="absolute h-6 w-6" /> : null}
-        <span ref={holder} aria-label={t.googleContinue} />
+        {/* Our own "G" stays underneath the whole time. Google's button is an
+            iframe that takes a moment to load after renderButton(); until it
+            has drawn, it's transparent and this "G" shows through, then
+            Google's button covers it. Removing it on `ready` left an empty
+            white circle for about a second (the "blinking"). */}
+        <GoogleMark className="pointer-events-none absolute h-6 w-6" />
+        <span ref={holder} aria-label={t.googleContinue} className="relative" />
       </span>
     </>
   );

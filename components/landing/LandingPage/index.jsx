@@ -1,6 +1,9 @@
+import Head from "next/head";
+import Script from "next/script";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import Seo from "../../Seo";
+import { GSI_SRC } from "../../auth/GoogleSignInButton";
 import CreateCapsuleModal from "../../capsule/CreateCapsuleModal";
 
 import Header from "../Header";
@@ -101,6 +104,18 @@ export default function LandingPage({ market, messages, suggested, jsonLd, robot
 
   return (
     <>
+      {/* Visitors who aren't signed in may open the login popup: connect to
+          Google early and load its sign-in script once the page is idle, so
+          the Google button in the popup appears straight away instead of
+          after a second. The popup's own <Script> reuses this download. */}
+      {!currentUser && process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ? (
+        <>
+          <Head>
+            <link rel="preconnect" href="https://accounts.google.com" key="gsi-preconnect" />
+          </Head>
+          <Script src={GSI_SRC} strategy="lazyOnload" />
+        </>
+      ) : null}
       <Seo
         path={market.path}
         title={market.short ? `${messages.meta.title} ${market.short}` : messages.meta.title}
