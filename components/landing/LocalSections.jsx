@@ -1,8 +1,64 @@
 import { Section } from "./shared";
-import { useMessages } from "../../lib/locale";
+import { PLANS } from "./data";
+import { useLocale, useMessages } from "../../lib/locale";
 
 // Sections a country page can add with its own text (locales/markets/<id>.json,
 // under "local"). Other pages have no such text, so nothing renders there.
+
+// "All Snap Capsule services": everything the host and guests get, in two
+// groups, plus the plans with their real prices (from data.js, so they never
+// drift from the Plans section).
+export function LocalServices() {
+  const { messages, formatPrice } = useLocale();
+  const t = messages.local && messages.local.services;
+  if (!t) return null;
+  return (
+    <Section id="services" inner="px-4 pb-2 pt-8">
+      <p className="text-center font-inter text-[12px] font-semibold uppercase tracking-[0.08em] text-brand">{t.eyebrow}</p>
+      <h2 className="mx-auto mt-2 max-w-[560px] text-center font-poppins text-[20px] font-bold leading-[1.3] text-brand-ink sm:text-[24px]">
+        {t.title}
+      </h2>
+      <p className="mx-auto mt-3 max-w-[600px] text-center font-inter text-[14px] leading-[1.6] text-body">{t.intro}</p>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        {t.groups.map((group) => (
+          <div key={group.title} className="rounded-[14px] border border-[#eee6f3] bg-[#fbf8fd] p-4">
+            <h3 className="font-poppins text-[16px] font-semibold text-brand-ink">{group.title}</h3>
+            <ul className="mt-3 space-y-3">
+              {group.items.map((item) => (
+                <li key={item.name} className="flex gap-2.5">
+                  <svg viewBox="0 0 20 20" className="mt-[2px] h-4 w-4 shrink-0 text-brand" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 10.5l4 4 8-9" />
+                  </svg>
+                  <p className="font-inter text-[13px] leading-[1.5] text-muted">
+                    <strong className="font-semibold text-brand-ink">{item.name}.</strong> {item.text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {t.plansTitle ? (
+        <div className="mt-4 rounded-[14px] border border-brand/20 p-4">
+          <h3 className="font-poppins text-[15px] font-semibold text-brand-ink">{t.plansTitle}</h3>
+          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+            {PLANS.map((plan, i) => {
+              const copy = messages.plans.items[i];
+              return (
+                <li key={i} className="font-inter text-[13px] leading-[1.5] text-muted">
+                  <strong className="font-semibold text-brand-ink">
+                    {copy.variant.replace(/[()]/g, "")}: {formatPrice(plan.prices)}
+                  </strong>{" "}
+                  · {copy.features.join(" · ")}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : null}
+    </Section>
+  );
+}
 
 // "One capsule for every function": the celebrations this country's guests
 // share photos from (India: haldi, mehendi, sangeet…).
