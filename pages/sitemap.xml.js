@@ -1,5 +1,6 @@
 import { absoluteUrl } from "../lib/site";
 import { MARKETS, marketAlternates } from "../lib/markets";
+import { getAllGuides } from "../lib/guides.server";
 
 // Add new public pages here as the site grows.
 // Set `lastmod` (YYYY-MM-DD) to the date the page content last really changed.
@@ -28,7 +29,13 @@ function buildSitemap() {
   //   }));
   //   const all = [...PAGES, ...dynamic];
   // (make buildSitemap async and await it in getServerSideProps)
-  const all = PAGES;
+  // Guides (content/guides/*.md): the list page and each guide, dated by
+  // the guide's own `updated` date.
+  const guides = getAllGuides();
+  const guidePages = guides.length
+    ? [{ path: "/guides", lastmod: guides[0].updated }, ...guides.map((g) => ({ path: g.path, lastmod: g.updated }))]
+    : [];
+  const all = [...PAGES, ...guidePages];
 
   const urls = all
     .map((p) => {

@@ -31,6 +31,12 @@ export default function Footer() {
             ))}
           </ul>
         </nav>
+        {/* Guides are in English; one link from every page helps them get found. */}
+        <p className="mt-4">
+          <Link href="/guides" hrefLang={market.language === "en" ? undefined : "en"} className="font-inter text-[13px] font-semibold text-brand hover:underline">
+            {messages.market.guides} →
+          </Link>
+        </p>
         <p className="mt-5 font-inter text-[12px] text-black/50">© {new Date().getFullYear()} Snap Capsule</p>
       </div>
     </footer>

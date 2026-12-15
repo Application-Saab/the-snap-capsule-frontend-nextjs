@@ -45,6 +45,23 @@ BACKEND_URL=http://localhost:5000
 
 Restart `npm run dev` after changing it, since the rewrite is read at startup. On the live server, rebuild (`npm run build`) after changing `BACKEND_URL`. The backend must be running; locally it prints the email code in its terminal when SMTP isn't set up. For Google, the site's address (e.g. `http://localhost:3000`) must be in the OAuth client's Authorised JavaScript origins.
 
+## Guides (`/guides`)
+
+SEO guide pages in English, one per search topic, for every English-speaking country (not copied per country, to avoid duplicate pages):
+
+| Page | Main searches |
+|---|---|
+| `/guides/wedding-photo-qr-code` | qr code for wedding photos, wedding photo qr code, wedding photo upload qr code |
+| `/guides/wedding-photo-sharing-app` | wedding photo sharing app / website, share wedding photos with guests, wedding guest photo album |
+| `/guides/collect-wedding-photos-from-guests` | collect wedding photos from guests, collect photos from guests |
+| `/guides/face-recognition-photo-sharing` | AI / face recognition photo sharing, selfie based photo sharing, AI event photo gallery |
+
+- **Content:** one Markdown file per guide in `content/guides/` (how to write one: `content/guides/README.md`). Pages are built at `npm run build` (static, fast).
+- **Each page:** title/description for Google, short answer box, contents, article, call to action, FAQ (tap to open), related guides, breadcrumb; JSON-LD `Article`, `BreadcrumbList` and `FAQPage`.
+- **`/guides`** lists all guides (newest first); both are in the sitemap, dated by each guide's `updated`.
+- **Buttons** go to `/?start=capsule&from=<guide>`: the visitor lands on their own country page with the Create Capsule popup open, and GA records `cta_click {cta: "guide", guide}`.
+- Every page's footer links to `/guides` ("Photo sharing guides", translated, marked as English on other languages).
+
 ## Login (email code + Google)
 
 "Create Capsule" and "Create Now" open a login popup (there is no `/login` page). Users sign in with a 4-digit code sent to their email, or with Google. The popup calls the backend's `POST /api/auth/email/request-otp`, `POST /api/auth/email/verify-otp` and `POST /api/auth/google`. On success the backend sets the session cookie and returns the user.
