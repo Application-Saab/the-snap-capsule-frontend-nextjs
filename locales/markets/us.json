@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "title": "Wedding Photo Sharing App with QR Code | Snap Capsule",
+    "description": "Collect every guest's photos in one private album. Guests scan a QR code to upload, and face recognition finds their photos with a selfie. From $2.99 a year.",
+    "productDescription": "A private wedding and event photo sharing app: guests upload photos by scanning a QR code, AI face recognition sorts them, and selfie search shows each guest the photos they appear in."
+  },
+  "hero": {
+    "text": "One private album for every photo from your wedding or party. Guests scan a QR code to add theirs and find their own with a selfie."
+  },
+  "about": {
+    "title": "The wedding and event photo sharing app for your guests",
+    "intro": [
+      "Snap Capsule is a private wedding and event photo sharing app. The host signs in and creates an Event Capsule, prints its QR code for the venue or shares the link, and guests upload the photos they took by scanning the code. No more chasing photos through group texts, hashtags and cloud folders after the party.",
+      "AI face recognition sorts the photos by face, and selfie-based photo sharing lets every guest find the photos they appear in with one selfie. Weddings, birthdays, graduation parties, baby showers and corporate events: every photo stays together in one shared event photo album that only your guests can open."
+    ],
+    "keywords": [
+      "QR code for wedding photos",
+      "Wedding guest photo album",
+      "Birthday photo album online",
+      "Party photo sharing app",
+      "Corporate event photo sharing",
+      "AI event photo gallery"
+    ]
+  },
+  "local": {
+    "functions": {
+      "eyebrow": "Built for the whole wedding weekend",
+      "title": "One capsule for every event",
+      "intro": "A wedding is rarely one day. Give every event its own album inside one Event Capsule, so guests know exactly where their photos go, from the engagement party to the farewell brunch.",
+      "items": [
+        {
+          "name": "Engagement party",
+          "text": "The ring, the toasts and the first photos of you as an engaged couple."
+        },
+        {
+          "name": "Bridal shower & bachelorette",
+          "text": "Every game, gift and night-out moment, in an album just for the crew."
+        },
+        {
+          "name": "Rehearsal dinner & welcome party",
+          "text": "Speeches, family tables and the night before, from every guest's phone."
+        },
+        {
+          "name": "Ceremony & reception",
+          "text": "The vows, the first dance and the dance floor, seen from every angle. Add videos with the Photos & Videos plan."
+        },
+        {
+          "name": "After-party & farewell brunch",
+          "text": "The moments your photographer went home before, collected in one place."
+        },
+        {
+          "name": "Every other celebration",
+          "text": "Birthdays, graduation parties, baby showers, quinceañeras, bar and bat mitzvahs, family reunions, holiday parties and company events."
+        }
+      ]
+    },
+    "comparison": {
+      "id": "group-texts-vs-snap-capsule",
+      "title": "Group texts, hashtags & disposable cameras vs Snap Capsule",
+      "subtitle": "Why couples and hosts are switching to one shared photo album.",
+      "headers": [
+        "",
+        "The usual way",
+        "Snap Capsule"
+      ],
+      "rows": [
+        [
+          "Collecting photos",
+          "Chase guests to text, email or AirDrop them after the event",
+          "Guests scan a QR code and upload during the event"
+        ],
+        [
+          "Finding your photos",
+          "Scroll through threads, hashtags and folders",
+          "Take a selfie and see the photos you're in"
+        ],
+        [
+          "Organization",
+          "Photos scattered across apps and phones",
+          "An album for the rehearsal dinner, ceremony, reception and more"
+        ],
+        [
+          "Disposable cameras",
+          "Film to buy, collect and develop, then wait weeks",
+          "Instant, from the phones guests already carry"
+        ],
+        [
+          "Privacy",
+          "Public hashtags anyone can browse",
+          "Only people with your link or QR code"
+        ],
+        [
+          "Pricing",
+          "Many guest-photo apps charge by the number of guests",
+          "One yearly price per event, not per guest"
+        ]
+      ]
+    }
+  },
+  "faq": {
+    "items": [
+      {
+        "q": "What is Snap Capsule?",
+        "a": "Snap Capsule is a private wedding and event photo sharing app. The host creates an Event Capsule, guests upload their photos by scanning its QR code, AI face recognition sorts the photos by face, and selfie search shows every guest the photos they appear in."
+      },
+      {
+        "q": "How does a QR code for wedding photos work?",
+        "a": "Every Event Capsule has its own wedding photo QR code. Print it with a ready-made template for your welcome sign or table cards. Guests point their phone camera at the code, the album opens in the browser, and they upload the photos and videos they took. A wedding QR code for photos replaces all the \"please send me your pictures\" messages after the wedding."
+      },
+      {
+        "q": "How do I collect wedding photos from guests?",
+        "a": "Sign in and create an Event Capsule for the wedding, with an album for each event. Put the QR code on your welcome sign and tables, add the link to your wedding website or invitation, and ask guests to upload during the reception. Send one reminder the next day for anyone who forgot. The same steps work whenever you need to collect photos from guests at a party or event."
+      },
+      {
+        "q": "What is the best way to share wedding photos with guests?",
+        "a": "For wedding guest photo sharing, use one wedding guest photo album that everyone joins with a QR code or link, instead of group texts or hashtags. Guests add the photos they took, each event of the weekend has its own album, and everyone can find, like and download the photos they're in."
+      },
+      {
+        "q": "Do guests need to download an app?",
+        "a": "No app download is needed. Snap Capsule works as a wedding photo sharing website: guests use the wedding photo upload QR code or open the link and upload from the browser on any iPhone or Android phone."
+      },
+      {
+        "q": "How does AI and face recognition photo sharing work?",
+        "a": "Snap Capsule's AI photo sharing recognizes the faces in every uploaded photo and sorts them into each guest's My Photos album, turning your capsule into an AI event photo gallery. With selfie based photo sharing, a guest takes one selfie and instantly sees every photo they appear in. It's most useful for wedding face recognition photos, where hundreds of guests would otherwise scroll through thousands of pictures."
+      },
+      {
+        "q": "Can I make separate albums for the rehearsal dinner, ceremony and reception?",
+        "a": "Yes. Each event of your wedding weekend can have its own album inside the same Event Capsule, from the engagement party to the farewell brunch."
+      },
+      {
+        "q": "How much does Snap Capsule cost in the US?",
+        "a": "Photos Only is $2.99 a year and Photos & Videos is $4.99 a year. Each plan includes one Event Capsule with up to 1,500 photos, priced per event rather than per guest. You can try the free demo first, no credit card needed."
+      },
+      {
+        "q": "Is Snap Capsule better than a group text, hashtag or disposable cameras?",
+        "a": "For most weddings and parties, yes. Group texts and hashtags scatter photos across apps, and disposable cameras mean buying and developing film. With Snap Capsule, guests upload by scanning a QR code, every event has its own album, and selfie search finds each guest's photos."
+      },
+      {
+        "q": "Can I use Snap Capsule as a party or birthday photo sharing app?",
+        "a": "Yes. QR code photo sharing works for any celebration: create a capsule for the birthday or party, put up the QR code for photo upload or share the link, and guests add their photos to one birthday photo album online. It works the same for graduation parties, baby showers, quinceañeras, bar and bat mitzvahs and family reunions."
+      },
+      {
+        "q": "Does Snap Capsule work for corporate events?",
+        "a": "Yes. For conferences, company parties and team offsites, attendees upload by scanning the QR code, and face recognition helps everyone find the photos they're in. Each event gets its own private gallery."
+      },
+      {
+        "q": "Is it a private event photo gallery?",
+        "a": "Yes. Every event gets its own private event photo gallery, and only people with your link or QR code can join. As the host, you keep control of the capsule."
+      },
+      {
+        "q": "Can guests upload videos too?",
+        "a": "Yes, with the Photos & Videos plan ($4.99 a year). The Photos Only plan ($2.99 a year) is for pictures."
+      },
+      {
+        "q": "Can I download and share the photos?",
+        "a": "Yes. You and your guests can like, comment on, share and download photos from the capsule and relive the celebration together."
+      }
+    ]
+  }
+}

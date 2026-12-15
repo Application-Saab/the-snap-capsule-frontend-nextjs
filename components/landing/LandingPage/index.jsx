@@ -21,6 +21,7 @@ import AboutCapsule from "../AboutCapsule";
 import Faq from "../Faq";
 import Footer from "../Footer";
 import MarketBanner from "../MarketBanner";
+import { LocalComparison, LocalFunctions } from "../LocalSections";
 import { absoluteUrl } from "../../../lib/site";
 import { marketAlternates } from "../../../lib/markets";
 import { trackEvent } from "../../../lib/analytics";
@@ -132,7 +133,9 @@ export default function LandingPage({ market, messages, suggested, jsonLd, robot
         <Hero onCreateCapsule={openCreateCapsule} />
         <SmartFeatures/>
         <ShareQr />
+        <LocalFunctions />
         <Comparison />
+        <LocalComparison />
         <Plans onChoosePlan={openFrom} />
         <GuestJoin />
         <TryDemo onTryDemo={openFrom("try_demo")} />
