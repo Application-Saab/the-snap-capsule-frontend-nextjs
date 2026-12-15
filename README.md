@@ -39,15 +39,29 @@ Create `.env.local` with:
 ```
 # Google OAuth Web client ID (public)
 NEXT_PUBLIC_GOOGLE_CLIENT_ID=238383179178-dn4hei0qsd1t5ge037bghbispjr0gsoj.apps.googleusercontent.com
+# Sign in with Apple: the Services ID (public), same value as the backend's APPLE_CLIENT_ID.
+# Empty = the Apple button says "coming soon".
+NEXT_PUBLIC_APPLE_CLIENT_ID=
+# Optional: a Return URL registered on that Services ID. Default: the site's own address + "/"
+# (https://thesnapcapsule.com/), which must then be registered.
+NEXT_PUBLIC_APPLE_REDIRECT_URI=
 # Where the Express backend runs (server-only): 5000 locally, 5001 on the live server
 BACKEND_URL=http://localhost:5000
 ```
 
 Restart `npm run dev` after changing it, since the rewrite is read at startup. On the live server, rebuild (`npm run build`) after changing `BACKEND_URL`. The backend must be running; locally it prints the email code in its terminal when SMTP isn't set up. For Google, the site's address (e.g. `http://localhost:3000`) must be in the OAuth client's Authorised JavaScript origins.
 
-## Login (email code + Google)
+## Login (email code + Google + Apple)
 
-"Create Capsule" and "Create Now" open a login popup (there is no `/login` page). Users sign in with a 4-digit code sent to their email, or with Google. The popup calls the backend's `POST /api/auth/email/request-otp`, `POST /api/auth/email/verify-otp` and `POST /api/auth/google`. On success the backend sets the session cookie and returns the user.
+"Create Capsule", "Create Now", "Choose Annual Plan" and "Try Free Demo" open a login popup (there is no `/login` page). Users sign in with a 4-digit code sent to their email, with Google, or with Apple. The popup calls the backend's `POST /api/auth/email/request-otp`, `POST /api/auth/email/verify-otp`, `POST /api/auth/google` and `GET /api/auth/apple/nonce` + `POST /api/auth/apple`. On success the backend sets the session cookie and returns the user.
+
+**Sign in with Apple** (`components/auth/AppleSignInButton.jsx`, popup mode):
+1. When the login popup opens, the button gets a one-time nonce from the backend (also kept in an httpOnly cookie) and prepares Apple's script (`appleid.auth.js`, in the page's language) with it.
+2. A tap opens Apple's window **straight away** (browsers block popups that open later): Face ID / Touch ID on iPhone, iPad and Mac, Apple's sign-in page elsewhere.
+3. Apple returns a signed ID token, and on the user's **first** sign-in only, their name. The token goes to `POST /api/auth/apple`, which checks it and the nonce and signs the user in. A fresh nonce is fetched for the next try.
+- Apple only works on a real HTTPS domain registered on the Services ID: **not on `localhost`**. Test on the live site (or a test domain added to the Services ID).
+- Users may hide their email: Apple then shares a `…@privaterelay.appleid.com` address that forwards to them.
+- Until `NEXT_PUBLIC_APPLE_CLIENT_ID` is set, the Apple button keeps saying "coming soon" (and still counts clicks in GA).
 
 ## Create Event Capsule
 
@@ -114,13 +128,13 @@ GA4 (Measurement ID `G-NXVQFLLPZ2`) is loaded in `pages/_app.js` via `lib/analyt
 
   | Event | When | Parameters |
   |---|---|---|
-  | `login` | email-code or Google login succeeds | `method`: `email` / `google` (round button) / `google_one_tap` (account chooser that opens with the popup) |
+  | `login` | email-code, Google or Apple login succeeds | `method`: `email` / `google` (round button) / `google_one_tap` (account chooser that opens with the popup) / `apple` |
   | `card_click` | a (non-clickable) card is clicked in "Smart Features" or "Perfect For Every Occasion" | `section`: `smart_features` / `occasions`; `card`: the card title (e.g. `Face Recognition`, `Birthday Party`) |
   | `create_capsule` | a **new** Event Capsule is created (not when the same event already existed) | none |
   | `market_change` | a country is picked in the header selector or the country banner | `market` (e.g. `gb`), `from`: `switcher` / `banner` |
   | `cta_click` | "Choose Annual Plan" or "Try Free Demo" is clicked (opens the sign-in / Create Capsule popup) | `cta`: `plan_photos` / `plan_photos_videos` / `try_demo` |
   | `logout` | "Sign out" in the account menu | – |
-  | `login_option_click` | a sign-in button in the login popup is clicked | `option`: `google` / `apple` / `more` (Apple and "more" show "coming soon") |
+  | `login_option_click` | a sign-in button in the login popup is clicked | `option`: `google` / `apple` / `more` ("more", and Apple until it's set up, show "coming soon") |
 
 - **Setting:** `NEXT_PUBLIC_GA_ID`, read at build time. Production builds use `G-NXVQFLLPZ2` when it isn't set. Development (`npm run dev`) sends nothing unless it's set. Set `NEXT_PUBLIC_GA_ID=` (empty) to turn Analytics off.
 - Never send personal data (email, name, IDs) to Google Analytics.

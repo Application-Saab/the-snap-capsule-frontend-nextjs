@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import GoogleSignInButton from "./GoogleSignInButton";
+import AppleSignInButton, { APPLE_CLIENT_ID } from "./AppleSignInButton";
 import OtpInput from "./OtpInput";
 import { withVisitorId } from "../../lib/visitor";
 import { trackEvent } from "../../lib/analytics";
@@ -12,7 +13,7 @@ const DEFAULT_CODE_LENGTH = 4;
 
 /**
  * The Snap Capsule login card, two screens from the design:
- *   "Get Started"  – email → Get OTP, or Google
+ *   "Get Started"  – email → Get OTP, or Google, or Apple
  *   "Verification" – one box per digit of the emailed code → Continue
  * Shown inside the login popup (there is no separate /login page).
  *
@@ -28,7 +29,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [codeLength, setCodeLength] = useState(DEFAULT_CODE_LENGTH);
-  const [busy, setBusy] = useState(null); // null | "send" | "verify" | "google"
+  const [busy, setBusy] = useState(null); // null | "send" | "verify" | "google" | "apple"
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [resendIn, setResendIn] = useState(0);
@@ -120,7 +121,33 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
     }
   }
 
-  // Apple and "more options" aren't available yet: count the click in
+  // "Sign in with Apple": Apple's signed token (and the name, first time
+  // only) goes to the backend, which checks it and signs the user in.
+  async function handleAppleCredential({ idToken, firstName, lastName }) {
+    setBusy("apple");
+    setError("");
+    setInfo("");
+    try {
+      const { ok, data } = await post("/api/auth/apple", { idToken, firstName, lastName });
+      if (!ok) throw new Error(data.message || t.appleFailed);
+      trackEvent("login", { method: "apple" });
+      finish(data.user);
+    } catch (err) {
+      setError(err.message);
+      setBusy(null);
+    }
+  }
+
+  // Apple's window failed ("failed"), or wasn't ready yet ("unavailable").
+  // Nothing to show when the user simply closed it.
+  function handleAppleError(reason) {
+    if (!reason) return;
+    setInfo("");
+    setError(reason === "unavailable" ? t.appleUnavailable : t.appleFailed);
+  }
+
+  // Apple (until APPLE_CLIENT_ID is set) and "more options" aren't available
+  // yet: count the click in
   // Google Analytics (to see if people want them) and say so.
   function comingSoon(option) {
     trackEvent("login_option_click", { option });
@@ -151,7 +178,7 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
     <div className="relative mt-3 min-h-[20px] text-center font-inter text-[13px]" role="status" aria-live="polite">
       {error ? <span className="text-danger">{error}</span> : null}
       {!error && info ? <span className="text-black/60">{info}</span> : null}
-      {!error && busy === "google" ? <span className="text-brand">{t.signingIn}</span> : null}
+      {!error && (busy === "google" || busy === "apple") ? <span className="text-brand">{t.signingIn}</span> : null}
     </div>
   );
 
@@ -220,14 +247,21 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
               onClick={() => trackEvent("login_option_click", { option: "google" })}
               disabled={busy !== null}
             />
-            <ComingSoonCircle label={t.appleLabel} onClick={() => comingSoon("apple")}>
-              <svg viewBox="0 0 24 24" className="h-7 w-7 text-[#1677ff]" aria-hidden>
-                <path
-                  fill="currentColor"
-                  d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.47-.03-.01-2.27-.87-2.29-3.51zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.21z"
-                />
-              </svg>
-            </ComingSoonCircle>
+            {APPLE_CLIENT_ID ? (
+              <AppleSignInButton
+                label={t.appleContinue}
+                onClick={() => trackEvent("login_option_click", { option: "apple" })}
+                onCredential={handleAppleCredential}
+                onError={handleAppleError}
+                disabled={busy !== null}
+              >
+                <AppleMark />
+              </AppleSignInButton>
+            ) : (
+              <ComingSoonCircle label={t.appleLabel} onClick={() => comingSoon("apple")}>
+                <AppleMark />
+              </ComingSoonCircle>
+            )}
             <ComingSoonCircle label={t.moreLabel} onClick={() => comingSoon("more")}>
               <span className="flex gap-[3px]" aria-hidden>
                 {[0, 1, 2, 3].map((i) => (
@@ -302,6 +336,18 @@ export default function LoginCard({ headingId = "login-heading", onSignedIn }) {
         <TrustItem icon="headset">{t.support}</TrustItem>
       </ul>
     </section>
+  );
+}
+
+// Apple logo for the Apple sign-in button.
+function AppleMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-7 w-7 text-[#1677ff]" aria-hidden>
+      <path
+        fill="currentColor"
+        d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.47-.03-.01-2.27-.87-2.29-3.51zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.21z"
+      />
+    </svg>
   );
 }
 
