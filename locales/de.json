@@ -2,7 +2,7 @@
   "meta": {
     "title": "Event-Fotos teilen per QR-Code & KI | Snap Capsule",
     "description": "Sammle die Fotos aller Gäste in einem privaten Event-Album. Link oder QR-Code teilen, eigene Fotos per KI-Gesichtserkennung finden. Für Hochzeiten, Geburtstage und mehr.",
-    "imageAlt": "Snap Capsule App mit einer geteilten Familien-Eventgalerie",
+    "imageAlt": "Snap Capsule auf dem Handy mit einer geteilten Familien-Eventgalerie",
     "productDescription": "Ein privater Online-Bereich, in dem Gastgeber und Gäste alle Fotos eines Events hochladen, ordnen und teilen – mit QR-Code-Freigabe und KI-Gesichtserkennung."
   },
   "common": {
@@ -33,7 +33,7 @@
     "text": "Erstelle einen schönen Ort, an dem deine Gäste alle Fotos deiner Feier ansehen und teilen können.",
     "rating": "Beliebt bei 10.000+ Gastgebern",
     "cta": "Kapsel erstellen",
-    "imageAlt": "Event Capsule App mit einer Familien-Fotogalerie"
+    "imageAlt": "Snap Capsule auf dem Handy mit einer Familien-Fotogalerie"
   },
   "smartFeatures": {
     "title": "Clevere Funktionen für deine Erinnerungen",
@@ -107,7 +107,7 @@
   "tryDemo": {
     "title": "Erst testen, dann entscheiden",
     "subtitle": "Entdecke unsere Plattform mit einer kostenlosen Demo und erlebe, wie einfach und leistungsstark sie ist.",
-    "imageAlt": "Vorschau der Event Capsule App",
+    "imageAlt": "Vorschau von Snap Capsule auf dem Handy",
     "cta": "Kostenlose Demo testen",
     "perks": [
       { "title": "Voller Zugriff", "text": "Alle Funktionen und Werkzeuge ohne Einschränkungen." },
@@ -140,7 +140,7 @@
   },
   "about": {
     "eyebrow": "Was ist Snap Capsule?",
-    "title": "Die App zum Teilen von Event-Fotos für jede Feier",
+    "title": "Die Website zum Teilen von Event-Fotos für jede Feier",
     "intro": [
       "Snap Capsule sammelt alle Fotos deines Events in einem privaten Online-Album, der Event Capsule. Erstelle eine Kapsel, teile einen Link oder QR-Code mit deinen Gästen, und alle fügen ihre Fotos hinzu. Kein Hinterherlaufen mehr nach Bildern in WhatsApp-Gruppen, Drive-Links und Kamerarollen.",
       "Unsere KI-Gesichtserkennung sortiert die Fotos für dich, sodass jeder Gast die Bilder, auf denen er zu sehen ist, in Sekunden findet. Hochzeiten, Geburtstage, Firmenevents, Reisen und Babypartys: Jede Erinnerung bleibt beisammen, geordnet und leicht wieder zu erleben."
@@ -178,7 +178,7 @@
     "items": [
       {
         "q": "Was ist Snap Capsule?",
-        "a": "Snap Capsule ist eine App zum Teilen von Event-Fotos. Du erstellst eine private Event Capsule für deine Feier, teilst sie per Link oder QR-Code, und du und deine Gäste ladet alle Fotos an einem Ort hoch. Die KI-Gesichtserkennung hilft dann allen, die Fotos zu finden, auf denen sie zu sehen sind."
+        "a": "Snap Capsule ist eine Website zum Teilen von Event-Fotos, die Gäste direkt im Browser ihres Handys nutzen, ohne eine App herunterzuladen. Du erstellst eine private Event Capsule für deine Feier, teilst sie per Link oder QR-Code, und du und deine Gäste ladet alle Fotos an einem Ort hoch. Die KI-Gesichtserkennung hilft dann allen, die Fotos zu finden, auf denen sie zu sehen sind."
       },
       {
         "q": "Wie fügen Gäste Fotos zu meinem Event hinzu?",
