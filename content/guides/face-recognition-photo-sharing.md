@@ -13,7 +13,7 @@ keywords:
   - AI event photo gallery
   - selfie based photo sharing
 related:
-  - wedding-photo-sharing-app
+  - wedding-photo-sharing-website
   - wedding-photo-qr-code
   - collect-wedding-photos-from-guests
 ---

@@ -13,7 +13,7 @@ keywords:
   - wedding photo upload qr code
 related:
   - collect-wedding-photos-from-guests
-  - wedding-photo-sharing-app
+  - wedding-photo-sharing-website
   - face-recognition-photo-sharing
 ---
 

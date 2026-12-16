@@ -11,7 +11,7 @@ keywords:
   - collect photos from guests
 related:
   - wedding-photo-qr-code
-  - wedding-photo-sharing-app
+  - wedding-photo-sharing-website
   - face-recognition-photo-sharing
 ---
 

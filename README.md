@@ -52,7 +52,7 @@ SEO guide pages in English, one per search topic, for every English-speaking cou
 | Page | Main searches |
 |---|---|
 | `/guides/wedding-photo-qr-code` | qr code for wedding photos, wedding photo qr code, wedding photo upload qr code |
-| `/guides/wedding-photo-sharing-app` | wedding photo sharing app / website, share wedding photos with guests, wedding guest photo album |
+| `/guides/wedding-photo-sharing-website` | wedding photo sharing website / app, share wedding photos with guests, wedding guest photo album |
 | `/guides/collect-wedding-photos-from-guests` | collect wedding photos from guests, collect photos from guests |
 | `/guides/face-recognition-photo-sharing` | AI / face recognition photo sharing, selfie based photo sharing, AI event photo gallery |
 
