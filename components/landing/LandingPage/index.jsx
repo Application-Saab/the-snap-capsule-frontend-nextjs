@@ -62,6 +62,17 @@ export default function LandingPage({ market, messages, suggested, jsonLd, robot
     [openCreateCapsule],
   );
 
+  // Links from the guides (/guides/...) end in ?start=capsule&from=<guide>:
+  // open the popup straight away, count the click, and tidy the address.
+  useEffect(() => {
+    if (!router.isReady || router.query.start !== "capsule") return;
+    trackEvent("cta_click", { cta: "guide", guide: String(router.query.from || "") });
+    openCreateCapsule();
+    const { start, from, ...rest } = router.query; // eslint-disable-line no-unused-vars
+    delete rest.market;
+    router.replace({ pathname: router.asPath.split("?")[0], query: rest }, undefined, { shallow: true, scroll: false });
+  }, [router.isReady]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // "Sign out" in the header: the backend cleared the session cookie; show
   // the page signed-out (Create Capsule asks to sign in again).
   const handleSignedOut = useCallback(() => {
