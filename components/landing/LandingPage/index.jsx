@@ -138,6 +138,7 @@ export default function LandingPage({ market, messages, suggested, jsonLd, robot
         <Comparison />
         <LocalComparison />
         <Plans onChoosePlan={openFrom} />
+        <LocalComparison name="versus" />
         <GuestJoin />
         <TryDemo onTryDemo={openFrom("try_demo")} />
         <HowItWorks/>

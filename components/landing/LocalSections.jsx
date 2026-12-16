@@ -86,10 +86,12 @@ export function LocalFunctions() {
 }
 
 // "<the usual way> vs Snap Capsule": a plain table (a real <table>, so search
-// engines and AI tools can read the comparison row by row).
-export function LocalComparison() {
+// engines and AI tools can read the comparison row by row). `name` picks the
+// table in the country text: "comparison" (default) or "versus" (Snap Capsule
+// vs other guest photo sharing sites).
+export function LocalComparison({ name = "comparison" }) {
   const { local } = useMessages();
-  const t = local && (local.comparison || local.whatsapp);
+  const t = local && (name === "comparison" ? local.comparison || local.whatsapp : local[name]);
   if (!t) return null;
   const [, colA, colB] = t.headers;
   return (
