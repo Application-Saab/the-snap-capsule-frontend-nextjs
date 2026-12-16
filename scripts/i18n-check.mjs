@@ -38,4 +38,39 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "
     console.log(`✗ ${file}\n  ` + problems.join("\n  "));
   } else console.log(`✓ ${file}`);
 }
+// Country files (locales/markets/<id>.json) replace parts of the English
+// text for one country page. Every key must exist in en.json (catches typos;
+// "local" holds the country's own sections and is free-form). Lists may have
+// another length, since they replace the English list whole.
+function checkMarket(base, other, path, problems) {
+  if (Array.isArray(other)) {
+    if (!Array.isArray(base)) return problems.push(`${path}: is a list, English has no list here`);
+    other.forEach((v, i) => checkMarket(base[0], v, `${path}[${i}]`, problems));
+  } else if (other && typeof other === "object") {
+    if (!base || typeof base !== "object") return problems.push(`${path}: is an object, English has none here`);
+    for (const k of Object.keys(other)) {
+      if (path === "" && k === "local") continue;
+      if (!(k in base)) problems.push(`${path ? path + "." : ""}${k}: not in English file`);
+      else checkMarket(base[k], other[k], `${path ? path + "." : ""}${k}`, problems);
+    }
+  } else if (typeof other === "string") {
+    if (!other.trim()) problems.push(`${path}: is empty`);
+    else if (typeof base === "string" && vars(base) !== vars(other)) problems.push(`${path}: placeholders {${vars(other)}} should be {${vars(base)}}`);
+  }
+}
+const marketDir = join(dir, "markets");
+let marketFiles = [];
+try {
+  marketFiles = readdirSync(marketDir).filter((f) => f.endsWith(".json"));
+} catch {
+  // no country files
+}
+for (const file of marketFiles) {
+  const problems = [];
+  checkMarket(en, JSON.parse(readFileSync(join(marketDir, file), "utf8")), "", problems);
+  if (problems.length) {
+    failed = true;
+    console.log(`✗ markets/${file}\n  ` + problems.join("\n  "));
+  } else console.log(`✓ markets/${file}`);
+}
 process.exit(failed ? 1 : 0);
