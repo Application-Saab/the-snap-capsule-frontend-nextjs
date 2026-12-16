@@ -63,6 +63,12 @@ Google as FAQ structured data. Use real questions people search for.
 - Put the main search phrase in `title`, `seoTitle`, the first paragraph and one `##` heading, naturally.
 - Write at least 800 words of original, useful text. Never copy from other sites.
 - Only claim what Snap Capsule really does. No prices (they differ per country): link to the home page instead.
+  Exception: the `*-alternative` comparison pages are for US searches and quote US prices
+  (Snap Capsule's and the competitor's, with the month they were checked). When prices
+  change in `components/landing/data.js`, or a competitor changes theirs, update those pages
+  and their `updated` date.
+- On comparison pages, describe competitors fairly, only with what their own pages list,
+  and say when they are the better choice.
 - Link to 2–3 other guides.
 
 ## 5. Check and publish
