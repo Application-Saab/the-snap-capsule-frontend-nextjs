@@ -158,3 +158,13 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+### Wedding page (`/weddings`)
+
+One global English page for wedding photo sharing, built from the Figma design "Section 1" (mobile, 390px).
+
+- Route: `pages/weddings.js`; props: `lib/weddings.server.js`; sections: `components/weddings/WeddingSections.jsx` (rendered by the shared `LandingPage` with `page="weddings"`, so the header, footer and Create Capsule popup are the same as the home page).
+- Text: `locales/pages/weddings.json` (English only), laid over `locales/en.json`. It also gives the reused home-page sections (smart features, services, comparison, FAQ) their wedding wording.
+- Prices follow the visitor's country (saved choice, else IP), else US dollars; search engines see USD.
+- Images: `public/weddings/` (WebP).
+- In the sitemap (`OTHER_PAGES` in `pages/sitemap.xml.js`): update its `lastmod` when the page text changes.

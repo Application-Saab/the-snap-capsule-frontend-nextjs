@@ -19,6 +19,16 @@ module.exports = {
         subtle: "#6b6478",
         danger: "#e84f43",
         royal: "#21009c",
+        // Wedding page (/weddings), from its Figma design.
+        wed: {
+          ivory: "#fdf9f3", // light section background
+          sand: "#f7f3ed", // alternate section background
+          line: "#d2c4b7", // card borders
+          text: "#4b4652", // body text
+          chip: "#f1ede7", // neutral chips, secondary button
+          blush: "#f4eaf2", // pink chips
+          plum: "#860f75", // eyebrow text, "Most popular" badge
+        },
       },
       fontFamily: {
         poppins: ["Poppins", "system-ui", "sans-serif"],

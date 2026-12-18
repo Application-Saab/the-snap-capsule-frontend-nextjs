@@ -21,6 +21,7 @@ import AboutCapsule from "../AboutCapsule";
 import Faq from "../Faq";
 import Footer from "../Footer";
 import MarketBanner from "../MarketBanner";
+import WeddingSections from "../../weddings/WeddingSections";
 import { LocalComparison, LocalFunctions, LocalServices } from "../LocalSections";
 import { absoluteUrl } from "../../../lib/site";
 import { marketAlternates } from "../../../lib/markets";
@@ -30,8 +31,11 @@ import { trackEvent } from "../../../lib/analytics";
 // Landing page built from the Figma landing page design,
 // frame 10750:5359. Section order matches the design top to bottom.
 // One template for every market page ("/", /in, /us, /gb, /ae): props come
-// from landingPageProps (lib/landing.js).
-export default function LandingPage({ market, messages, suggested, jsonLd, robots, user }) {
+// from landingPageProps (lib/landing.js). page="weddings" renders the
+// wedding page (/weddings, components/weddings) with the same header,
+// footer and Create Capsule popup.
+export default function LandingPage({ market, messages, suggested, jsonLd, robots, user, page = null }) {
+  const isWeddings = page === "weddings";
   const router = useRouter();
   // Signed-in user from getServerSideProps; updated after signing in in the popup.
   const [currentUser, setCurrentUser] = useState(user);
@@ -129,18 +133,22 @@ export default function LandingPage({ market, messages, suggested, jsonLd, robot
         </>
       ) : null}
       <Seo
-        path={market.path}
-        title={market.short ? `${messages.meta.title} ${market.short}` : messages.meta.title}
+        path={isWeddings ? "/weddings" : market.path}
+        title={market.short && !isWeddings ? `${messages.meta.title} ${market.short}` : messages.meta.title}
         description={messages.meta.description}
         robots={robots}
         jsonLd={jsonLd}
-        alternates={marketAlternates(absoluteUrl)}
+        alternates={isWeddings ? [] : marketAlternates(absoluteUrl)}
         ogLocale={market.ogLocale}
         imageAlt={messages.meta.imageAlt}
       />
       <Header user={currentUser} onSignedOut={handleSignedOut} />
       <MarketBanner current={market} suggested={suggested} />
-      <main className="overflow-x-hidden bg-white mb-10">
+      <main className={`overflow-x-hidden mb-10 ${isWeddings ? "bg-wed-ivory pb-14 lg:pb-0" : "bg-white"}`}>
+        {isWeddings ? (
+          <WeddingSections onCreateCapsule={openCreateCapsule} openFrom={openFrom} />
+        ) : (
+          <>
         <Hero onCreateCapsule={openCreateCapsule} />
         <SmartFeatures/>
         <LocalServices />
@@ -157,6 +165,8 @@ export default function LandingPage({ market, messages, suggested, jsonLd, robot
         <Occasions />
         <AboutCapsule />
         <Faq />
+          </>
+        )}
       </main>
       <Footer />
       <CreateCapsuleModal

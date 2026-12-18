@@ -8,6 +8,8 @@ import { getAllGuides } from "../lib/guides.server";
 // Every market's home page (/, /in, /us…) is listed, each with the others as
 // hreflang alternates, so search engines find all of them at once.
 const MARKET_PAGES_LASTMOD = "2026-12-14";
+// Other pages, each with the date its content last changed.
+const OTHER_PAGES = [{ path: "/weddings", lastmod: "2026-12-18" }];
 const PAGES = MARKETS.map((m) => ({ path: m.path, lastmod: MARKET_PAGES_LASTMOD, alternates: true }));
 
 // Escape characters that are not allowed raw inside XML text.
@@ -35,7 +37,7 @@ function buildSitemap() {
   const guidePages = guides.length
     ? [{ path: "/guides", lastmod: guides[0].updated }, ...guides.map((g) => ({ path: g.path, lastmod: g.updated }))]
     : [];
-  const all = [...PAGES, ...guidePages];
+  const all = [...PAGES, ...OTHER_PAGES, ...guidePages];
 
   const urls = all
     .map((p) => {

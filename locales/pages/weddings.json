@@ -1,0 +1,486 @@
+{
+  "meta": {
+    "title": "Wedding Photo Sharing with QR Code & Face Search | Snap Capsule",
+    "description": "Collect every guest's wedding photos and videos in one private album. Guests scan a QR code to upload, then find their photos with a selfie. Try it free.",
+    "imageAlt": "Snap Capsule wedding photo album on a phone",
+    "productDescription": "A private online wedding album where the couple and every guest upload, organize and share photos and videos, with QR code sharing and AI face recognition."
+  },
+  "smartFeatures": {
+    "title": "Smart Features for Your Wedding Memories",
+    "subtitle": "Secure, organize and share every wedding memory — all in one place.",
+    "items": [
+      {
+        "title": "Private Host Locker",
+        "text": "Your secure and private memory locker as the host."
+      },
+      {
+        "title": "Create Galleries",
+        "text": "A separate album for every event of your wedding."
+      },
+      {
+        "title": "Like, Share",
+        "text": "Guests like, comment on and share their favorite moments."
+      },
+      {
+        "title": "Face Recognition",
+        "text": "Faces are detected and tagged automatically."
+      },
+      {
+        "title": "Album Creation",
+        "text": "Every guest's photos are auto-sorted into their own album."
+      },
+      {
+        "title": "Add New Photos",
+        "text": "Upload photos and videos from any phone."
+      }
+    ]
+  },
+  "comparison": {
+    "title": "Your Wedding Memories Deserve Better",
+    "subtitle": "From scattered photos to one beautifully organized wedding album.",
+    "oldWay": [
+      [
+        "Photos Get Lost",
+        "Memories scattered across phones & group chats"
+      ],
+      [
+        "Chat Storage Fills Up",
+        "Important photos get deleted with old chats"
+      ],
+      [
+        "No Easy Photo Search",
+        "Finding one photo means scrolling through thousands"
+      ],
+      [
+        "Everyone Has Different Photos",
+        "No one has the complete collection"
+      ],
+      [
+        "Links & Files Expire",
+        "Shared links get lost, blocked or forgotten"
+      ],
+      [
+        "Memories Fade Over Time",
+        "Photos stay buried across devices"
+      ]
+    ],
+    "capsuleWay": [
+      [
+        "All Photos in One Place",
+        "Every guest uploads to one private wedding album"
+      ],
+      [
+        "Every Guest Can Upload",
+        "Collect every special moment from everyone"
+      ],
+      [
+        "AI Face Recognition",
+        "Find every photo featuring you instantly"
+      ],
+      [
+        "Complete Wedding Memories",
+        "Bring everyone's moments together"
+      ],
+      [
+        "One Private Wedding Link",
+        "Share once and give everyone easy access"
+      ],
+      [
+        "Memories Stay Together",
+        "Your wedding photos organized and easy to relive"
+      ]
+    ]
+  },
+  "local": {
+    "services": {
+      "eyebrow": "Everything in one capsule",
+      "title": "All Snap Capsule services",
+      "intro": "Everything you and your guests get with your wedding capsule.",
+      "groups": [
+        {
+          "title": "For the couple",
+          "items": [
+            {
+              "name": "Private Event Capsule",
+              "text": "Your own private wedding photo gallery (a private host locker). Only people with your link or QR code can join."
+            },
+            {
+              "name": "Albums for every event",
+              "text": "Separate galleries for the rehearsal dinner, ceremony, reception and after-party, inside one capsule."
+            },
+            {
+              "name": "QR code and link sharing",
+              "text": "Print your QR code with ready-made templates for signs and table cards, or share the link by text, email or on your wedding website."
+            },
+            {
+              "name": "Uploads from every guest",
+              "text": "Every guest can add photos to the same wedding album, up to 1,500 photos per capsule."
+            },
+            {
+              "name": "Photos and videos",
+              "text": "Collect photos, and videos too with the Photos & Videos plan."
+            },
+            {
+              "name": "Free demo",
+              "text": "Try every feature first, with full access and no credit card."
+            }
+          ]
+        },
+        {
+          "title": "For guests",
+          "items": [
+            {
+              "name": "Upload by scanning a QR code",
+              "text": "Scan the code or open the link and add photos and videos from any iPhone or Android phone. No app to download."
+            },
+            {
+              "name": "Selfie search",
+              "text": "Take one selfie to see every photo you appear in."
+            },
+            {
+              "name": "AI face recognition",
+              "text": "Faces in every photo are recognized and tagged automatically."
+            },
+            {
+              "name": "My Photos album",
+              "text": "Your photos are sorted into your own My Photos album automatically."
+            },
+            {
+              "name": "Like and comment",
+              "text": "React to other guests' photos and be part of the celebration."
+            },
+            {
+              "name": "Download and share",
+              "text": "Save the photos you want and share them with family and friends."
+            }
+          ]
+        }
+      ],
+      "plansTitle": "Plans in your currency"
+    }
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "items": [
+      {
+        "q": "What is Snap Capsule?",
+        "a": "Snap Capsule is a wedding and event photo sharing website. You create a private Event Capsule, share it with a link or QR code, and you and your guests upload every photo to one place. AI face recognition then helps everyone find the photos they appear in."
+      },
+      {
+        "q": "How do guests add photos to our wedding album?",
+        "a": "Guests scan your QR code or open your link, log in quickly, and upload their photos (and videos on the Photos & Videos plan) straight to your wedding gallery from their phone's browser."
+      },
+      {
+        "q": "Do guests need to download an app?",
+        "a": "No. Snap Capsule is a website. It works in the browser of any iPhone or Android phone, so guests have nothing to install."
+      },
+      {
+        "q": "How does face recognition help guests find their photos?",
+        "a": "Our AI detects the faces in uploaded photos and sorts them automatically. Each guest gets a My Photos album, and a selfie search shows every photo they appear in."
+      },
+      {
+        "q": "Can we have separate albums for each wedding event?",
+        "a": "Yes. One capsule can hold a separate album for every event, such as the engagement party, shower, rehearsal dinner, ceremony, reception and after-party, all under one QR code."
+      },
+      {
+        "q": "How many photos can we collect?",
+        "a": "Each plan includes one Event Capsule with up to 1,500 photos from all your guests."
+      },
+      {
+        "q": "Do we pay per guest?",
+        "a": "No. Snap Capsule is priced per wedding, not per guest."
+      },
+      {
+        "q": "Can guests upload videos?",
+        "a": "Yes, with the Photos & Videos plan. The Photos Only plan is for photos."
+      },
+      {
+        "q": "How much does Snap Capsule cost?",
+        "a": "There are two yearly plans, Photos Only and Photos & Videos. Both include one Event Capsule and renew every year. Prices are shown in your local currency in the Plans section."
+      },
+      {
+        "q": "Is our wedding album private?",
+        "a": "Yes. Every wedding gets its own private capsule, and only people you share your link or QR code with can join it."
+      },
+      {
+        "q": "Can we try it before we pay?",
+        "a": "Yes. The free demo gives you full access to every feature, and no credit card is required."
+      },
+      {
+        "q": "Can we download and share the photos?",
+        "a": "Yes. You and your guests can like, share and download photos from the capsule."
+      },
+      {
+        "q": "Does it work for destination weddings and international guests?",
+        "a": "Yes. Snap Capsule works in any modern browser, in any country, and is available in six languages."
+      },
+      {
+        "q": "Where should we put the QR code at our wedding?",
+        "a": "On the welcome sign, every dinner table, the bar, the photo booth and near the dance floor. Add the link to your wedding website and your thank-you message too."
+      }
+    ]
+  },
+  "weddings": {
+    "hero": {
+      "eyebrow": "Every Memory. Deserves One Private Capsule.",
+      "title": "Wedding Photo Sharing with One QR Code",
+      "text": "Collect every photo and video your guests take in one private wedding album. Guests scan a QR code to upload, and face recognition finds every photo they're in with a single selfie.",
+      "cta": "Create Capsule",
+      "note": "Free demo · No credit card · No app to download",
+      "imageAlt": "Couple celebrating at an evening wedding reception under string lights",
+      "cardTitle": "Elena & Lukas · Reception",
+      "cardPhotos": [
+        "Wedding ceremony under a floral arch",
+        "Guests at a candlelit reception dinner",
+        "Bride getting ready with her bridesmaids"
+      ],
+      "titleLines": [
+        "Wedding Photo",
+        "Sharing with",
+        "One QR Code"
+      ]
+    },
+    "benefits": [
+      "No app to download — works in any iPhone or Android browser",
+      "Set up in minutes — create your capsule and print your QR code",
+      "Find your photos instantly — selfie search powered by AI",
+      "Priced per wedding, not per guest"
+    ],
+    "selfie": {
+      "title": "Find Every Photo You're In with One Selfie",
+      "text": "After a wedding, the shared album fills with hundreds of photos. Nobody wants to scroll through all of them to find the few they appear in. Snap Capsule's AI face recognition groups every photo by face, so each guest gets their own My Photos album. Take one selfie and see every photo of you in seconds — from the getting-ready shots to the last dance.",
+      "cardTitle": "My Photos",
+      "cardText": "One selfie → instant matches",
+      "selfieAlt": "A guest's selfie",
+      "matchAlts": [
+        "Bride getting ready, found by selfie search",
+        "Wedding ceremony photo, found by selfie search",
+        "Dance floor photo, found by selfie search"
+      ]
+    },
+    "share": {
+      "title": "Share QR Code or Link",
+      "text": "Guests scan your QR code or click your link to instantly upload photos and videos to your private wedding gallery. Beautiful print templates included.",
+      "templates": [
+        {
+          "name": "Welcome sign",
+          "alt": "Wedding welcome sign with a QR code for guest photos"
+        },
+        {
+          "name": "Table card",
+          "alt": "Wedding table card with a QR code next to champagne glasses"
+        },
+        {
+          "name": "Small place card",
+          "alt": "Place card with a QR code on a wedding dinner plate"
+        }
+      ],
+      "placesLabel": "Where to put your QR code",
+      "places": [
+        "Welcome table",
+        "Cocktail hour",
+        "The bar",
+        "Every dinner table",
+        "Photo booth",
+        "Next to the dance floor"
+      ],
+      "channelsLabel": "Share the link by",
+      "channels": [
+        "Text message",
+        "WhatsApp",
+        "Email",
+        "Wedding website",
+        "Social media"
+      ]
+    },
+    "events": {
+      "title": "One Capsule for Every Event of Your Wedding",
+      "text": "Today's weddings are rarely just one day. Keep a separate album for every event inside one capsule, under one QR code, so guests always know where their photos go.",
+      "items": [
+        {
+          "name": "Engagement party",
+          "image": "engagement-party",
+          "alt": "Couple toasting at their engagement party"
+        },
+        {
+          "name": "Bridal shower",
+          "image": "bridal-shower",
+          "alt": "Friends at a bridal shower table"
+        },
+        {
+          "name": "Hen & stag do / Bachelorette",
+          "image": "hen-stag-do",
+          "alt": "Bachelorette party on a rooftop"
+        },
+        {
+          "name": "Rehearsal dinner",
+          "image": "rehearsal-dinner",
+          "alt": "Guests at a rehearsal dinner"
+        },
+        {
+          "name": "Polterabend",
+          "image": "polterabend",
+          "alt": "Guests celebrating a German Polterabend"
+        },
+        {
+          "name": "Mehendi & sangeet",
+          "image": "mehendi-sangeet",
+          "alt": "Guests dancing at a mehendi and sangeet"
+        },
+        {
+          "name": "Ceremony",
+          "image": "ceremony",
+          "alt": "Wedding ceremony under a floral arch"
+        },
+        {
+          "name": "Reception",
+          "image": "reception",
+          "alt": "Wedding reception dinner at long tables"
+        },
+        {
+          "name": "After-party",
+          "image": "after-party",
+          "alt": "Couple dancing at the wedding after-party"
+        },
+        {
+          "name": "Farewell brunch",
+          "image": "farewell-brunch",
+          "alt": "Guests at a farewell brunch the day after the wedding"
+        }
+      ]
+    },
+    "plans": {
+      "title": "Choose the Perfect Plan for Your Wedding",
+      "subtitle": "Priced per wedding, not per guest. Prices shown in your local currency.",
+      "perYear": "/ year",
+      "popular": "Most popular",
+      "items": [
+        {
+          "name": "Single Capsule Plan",
+          "variant": "(Photos Only)",
+          "features": "1 Event Capsule · Up to 1,500 photos · Face recognition & selfie search · Annual renewal"
+        },
+        {
+          "name": "Single Capsule Plan",
+          "variant": "(Photos & Videos)",
+          "features": "Photos & videos · Up to 1,500 photos · Face recognition & selfie search · Annual renewal"
+        }
+      ],
+      "cta": "Choose Annual Plan →",
+      "note": "Not sure yet? Try the free demo — no credit card required."
+    },
+    "versus": {
+      "title": "Snap Capsule vs Typical Guest Photo Sharing Sites",
+      "others": "Others",
+      "us": "Snap Capsule",
+      "rows": [
+        {
+          "label": "Price",
+          "others": "Often $49 or more per event, or priced by guest count",
+          "us": "From {price} a year per wedding, not per guest"
+        },
+        {
+          "label": "Finding your photos",
+          "others": "Face search is often a paid add-on, if offered",
+          "us": "Selfie search and face recognition included"
+        },
+        {
+          "label": "Multi-day weddings",
+          "others": "Gallery limits vary by service and plan",
+          "us": "An album for every event of your wedding"
+        },
+        {
+          "label": "Your own photos",
+          "others": "Browse the whole gallery",
+          "us": "Every guest gets a My Photos album"
+        },
+        {
+          "label": "Trying it first",
+          "others": "Free tiers with small limits",
+          "us": "Free demo with every feature, no credit card"
+        }
+      ]
+    },
+    "story": {
+      "title": "See Your Wedding Through Your Guests' Eyes",
+      "text": "Your photographer captures the big moments. Your guests capture everything else — the nervous laughter while getting ready, the table selfies, your grandmother on the dance floor, the after-party nobody else saw. With Snap Capsule, every one of those photos ends up in one place, so you can relive your wedding from every angle.",
+      "imageAlt": "Bride laughing with her bridesmaids while getting ready"
+    },
+    "world": {
+      "title": "Weddings Around the World",
+      "text": "Planning a destination wedding or have guests flying in from abroad? Snap Capsule works in any modern browser, in any country. Guests join from wherever they are, and the site is available in English, German, French, Spanish, Italian and Japanese, with prices shown in your local currency.",
+      "imageAlt": "Couple walking through a vineyard at a destination wedding"
+    },
+    "about": {
+      "title": "The wedding photo sharing website for your guests",
+      "text": "Snap Capsule collects every photo from your wedding in one private online album, called an Event Capsule. Create a capsule, share one link or QR code with your guests, and everyone adds the photos they took. No more chasing pictures across group chats, shared drives and camera rolls. Our AI face recognition sorts the photos for you, so every guest can find the pictures they appear in within seconds.",
+      "points": [
+        {
+          "title": "Collect photos from every guest",
+          "text": "Share your capsule by link or put the QR code on a table card. Guests join in seconds and upload photos and videos."
+        },
+        {
+          "title": "Find your photos with face recognition",
+          "text": "AI detects faces and sorts photos into albums automatically."
+        },
+        {
+          "title": "One private album per wedding",
+          "text": "Only people you share your link or QR code with can join, and you stay in control as the host."
+        },
+        {
+          "title": "Made for weddings around the world",
+          "text": "Works in any modern browser, in six languages."
+        }
+      ]
+    },
+    "celebrations": {
+      "title": "Perfect for Every Celebration",
+      "text": "No matter the event, your memories stay safe, organized and easy to relive.",
+      "items": [
+        "Weddings & Engagements",
+        "Anniversaries",
+        "Vow Renewals",
+        "Birthday Parties",
+        "Baby Showers",
+        "Corporate Events",
+        "Trips & Vacations"
+      ]
+    },
+    "learn": {
+      "title": "Wedding photo sharing guides",
+      "links": [
+        {
+          "label": "How a wedding photo QR code works",
+          "href": "/guides/wedding-photo-qr-code"
+        },
+        {
+          "label": "Wedding QR code sign ideas and wording",
+          "href": "/guides/wedding-qr-code-sign-ideas"
+        },
+        {
+          "label": "How to collect wedding photos from guests",
+          "href": "/guides/collect-wedding-photos-from-guests"
+        },
+        {
+          "label": "Face recognition photo sharing",
+          "href": "/guides/face-recognition-photo-sharing"
+        },
+        {
+          "label": "GuestPix alternative",
+          "href": "/guides/guestpix-alternative"
+        },
+        {
+          "label": "GuestCam alternative",
+          "href": "/guides/guestcam-alternative"
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "Ready to collect every photo from your wedding?",
+      "text": "Build your wedding capsule from the ground up. Add your events, print your QR code and make it truly yours.",
+      "primary": "Try Free Demo",
+      "secondary": "Create Now"
+    },
+    "sticky": "Try Free Demo"
+  }
+}
