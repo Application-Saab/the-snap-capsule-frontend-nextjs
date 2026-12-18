@@ -141,6 +141,7 @@ export default function LandingPage({ market, messages, suggested, jsonLd, robot
         alternates={isWeddings ? [] : marketAlternates(absoluteUrl)}
         ogLocale={market.ogLocale}
         imageAlt={messages.meta.imageAlt}
+        {...(isWeddings ? { image: "/weddings/og-weddings.jpg" } : {})}
       />
       <Header user={currentUser} onSignedOut={handleSignedOut} />
       <MarketBanner current={market} suggested={suggested} />
