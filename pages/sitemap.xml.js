@@ -7,8 +7,20 @@ import { getAllGuides } from "../lib/guides.server";
 // Update it only when you edit the page. Do not use today's date automatically.
 // Every market's home page (/, /in, /us…) is listed, each with the others as
 // hreflang alternates, so search engines find all of them at once.
-const MARKET_PAGES_LASTMOD = "2026-12-14";
-const PAGES = MARKETS.map((m) => ({ path: m.path, lastmod: MARKET_PAGES_LASTMOD, alternates: true }));
+//
+// Each country page has its own date, so search engines re-crawl only the
+// page that changed. When you add or edit a country's own text
+// (locales/markets/<id>.json), set that country's date here. Countries not
+// listed use the default date.
+const MARKET_PAGES_DEFAULT_LASTMOD = "2026-12-14";
+const MARKET_PAGES_LASTMOD = {
+  us: "2026-12-16", // US content, competitor table and FAQs (PR #34, #35)
+};
+const PAGES = MARKETS.map((m) => ({
+  path: m.path,
+  lastmod: MARKET_PAGES_LASTMOD[m.id] || MARKET_PAGES_DEFAULT_LASTMOD,
+  alternates: true,
+}));
 
 // Escape characters that are not allowed raw inside XML text.
 function escapeXml(value) {
