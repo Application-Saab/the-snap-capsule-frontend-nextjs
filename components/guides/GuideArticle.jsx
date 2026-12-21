@@ -9,12 +9,16 @@ import "./guide.css";
 // "Create Capsule" / "Try free demo" from a guide (the free demo starts the
 // same way): the home page sends the visitor to their own
 // country page, which opens the popup (?start=capsule) and counts the click.
+// rel="nofollow": these links only open the popup, so search engines
+// shouldn't crawl them (each would show up in Search Console as a
+// "not indexed" copy of a country page).
 const startHref = (slug) => `/?start=capsule&from=${encodeURIComponent(slug)}`;
 
 function CtaButton({ slug, children, secondary = false }) {
   return (
     <a
       href={startHref(slug)}
+      rel="nofollow"
       className={
         secondary
           ? "inline-flex items-center rounded-[8px] border border-brand/30 px-5 py-3 font-inter text-[14px] font-semibold text-brand hover:bg-brand/5"
@@ -90,7 +94,7 @@ export default function GuideArticle({ guide, related, jsonLd, robots }) {
         <div className="mt-10 rounded-[16px] bg-gradient-to-br from-brand to-[#6d3a68] p-5 text-white">
           <p className="font-poppins text-[19px] font-bold">Ready to collect every photo?</p>
           <p className="mt-1 font-inter text-[14px] text-white/85">Create a private Event Capsule in a minute. Free demo, no credit card.</p>
-          <a href={startHref(guide.slug)} className="mt-3 inline-flex rounded-[8px] bg-white px-4 py-2.5 font-poppins text-[14px] font-semibold text-brand">
+          <a href={startHref(guide.slug)} rel="nofollow" className="mt-3 inline-flex rounded-[8px] bg-white px-4 py-2.5 font-poppins text-[14px] font-semibold text-brand">
             Create Capsule ›
           </a>
         </div>
