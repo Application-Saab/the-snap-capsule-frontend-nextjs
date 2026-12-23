@@ -2,7 +2,7 @@ import Seo from "../components/Seo";
 import BrandLogo from "../components/BrandLogo";
 import AccountMenu from "../components/auth/AccountMenu";
 import CapsuleHome from "../components/capsule/CapsuleHome";
-import { backendUrl, clearedSessionCookie, fetchCurrentUser, getSessionToken } from "../lib/auth";
+import { backendUrl, clearedSessionCookie, fetchCurrentUser, getSessionToken, visitorIdFromRequest } from "../lib/auth";
 import { marketFromCookie } from "../lib/geo";
 import { marketProps } from "../lib/markets";
 
@@ -12,25 +12,29 @@ export async function getServerSideProps({ req, res, query }) {
   const galleryId = typeof query.galleryId === "string" ? query.galleryId : "";
   if (!galleryId) return { notFound: true };
 
+  // No sign-in needed: a capsule made without an account belongs to the
+  // browser (its sc_vid visitor ID cookie). A signed-in owner also works.
   const token = getSessionToken(req);
-  if (!token) return { redirect: { destination: "/", permanent: false } };
+  const visitorId = visitorIdFromRequest(req);
+  if (!token && !visitorId) return { notFound: true };
 
   // The signed-in user, for the account menu (loaded alongside the capsule).
-  const userPromise = fetchCurrentUser(token);
+  const userPromise = token ? fetchCurrentUser(token) : Promise.resolve(null);
   let backendRes;
   try {
     backendRes = await fetch(backendUrl(`/api/internal/event-capsule/${encodeURIComponent(galleryId)}`), {
-      headers: { Authorization: `Bearer ${token}` },
+      headers: {
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(visitorId ? { "X-Visitor-Id": visitorId } : {}),
+      },
       signal: AbortSignal.timeout(10000),
     });
   } catch {
     throw new Error("Couldn't reach the backend to load the capsule.");
   }
-  if (backendRes.status === 401) {
-    res.setHeader("Set-Cookie", clearedSessionCookie());
-    return { redirect: { destination: "/", permanent: false } };
-  }
-  if (backendRes.status === 404) return { notFound: true };
+  // An expired session: drop the cookie; the visitor ID can still open the capsule.
+  if (backendRes.status === 401 && token) res.setHeader("Set-Cookie", clearedSessionCookie());
+  if (backendRes.status === 401 || backendRes.status === 404) return { notFound: true };
   const data = await backendRes.json().catch(() => ({}));
   if (!backendRes.ok || data.error || !data.data) {
     throw new Error(`Couldn't load capsule ${galleryId} (status ${backendRes.status})`);
