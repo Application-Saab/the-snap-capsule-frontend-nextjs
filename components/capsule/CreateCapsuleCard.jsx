@@ -13,12 +13,11 @@ const CREATE_CAPSULE_API = "/api/internal/create-event-capsule";
 /**
  * "Let's Create Your Capsule": asks for the event name and date, then
  * creates the capsule (POST /api/internal/create-event-capsule, on the
- * backend). Shown in the popup right after
- * sign-in, or straight away if the user is already signed in.
+ * backend). Shown in the popup straight away: no sign-in is needed.
  *
- * @param customerId       the signed-in user's id, sent as customerId
+ * @param customerId       the signed-in user's id, if any, sent as customerId
  * @param onCreated        (capsule) => void, called after the capsule is saved
- * @param onSessionExpired () => void, called if the user is no longer signed in
+ * @param onSessionExpired () => void, optional, called if the backend answers 401
  * @param headingId        id for the heading (the popup uses it as its label)
  */
 export default function CreateCapsuleCard({ customerId, onCreated, onSessionExpired, headingId = "create-capsule-heading" }) {
@@ -48,14 +47,16 @@ export default function CreateCapsuleCard({ customerId, onCreated, onSessionExpi
     setBusy(true);
     setError({ field: null, message: "" });
     try {
-      // Straight to the backend (signed in by the httpOnly session cookie).
-      // It replies like Hora: { error, status, message, data }.
+      // Straight to the backend (no sign-in needed; a signed-in user's httpOnly
+      // session cookie is used if there is one). It replies like Hora:
+      // { error, status, message, data }.
       const res = await fetch(CREATE_CAPSULE_API, {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        // visitorId: the browser that created it, shown in the team's dashboard.
-        body: JSON.stringify(withVisitorId({ eventName: trimmed, eventDate, customerId })),
+        // visitorId: the browser that created it. Without a signed-in user it
+        // is also the owner, so the capsule can be opened again from this browser.
+        body: JSON.stringify(withVisitorId({ eventName: trimmed, eventDate, ...(customerId ? { customerId } : {}) })),
       });
       const data = await res.json().catch(() => ({}));
       if (res.status === 401 && onSessionExpired) {

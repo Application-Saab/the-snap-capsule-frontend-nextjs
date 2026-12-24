@@ -1,9 +1,6 @@
-import Head from "next/head";
-import Script from "next/script";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import Seo from "../../Seo";
-import { GSI_SRC } from "../../auth/GoogleSignInButton";
 import CreateCapsuleModal from "../../capsule/CreateCapsuleModal";
 
 import Header from "../Header";
@@ -26,6 +23,7 @@ import { LocalComparison, LocalFunctions, LocalServices } from "../LocalSections
 import { absoluteUrl } from "../../../lib/site";
 import { marketAlternates } from "../../../lib/markets";
 import { trackEvent } from "../../../lib/analytics";
+import { galleryPath } from "../../../lib/capsule";
 
 
 // Landing page built from the Figma landing page design,
@@ -37,28 +35,25 @@ import { trackEvent } from "../../../lib/analytics";
 export default function LandingPage({ market, messages, suggested, jsonLd, robots, user, page = null }) {
   const isWeddings = page === "weddings";
   const router = useRouter();
-  // Signed-in user from getServerSideProps; updated after signing in in the popup.
+  // Signed-in user from getServerSideProps, if any (signing in is not needed to create a capsule).
   const [currentUser, setCurrentUser] = useState(user);
-  // Create Capsule popup: { open, step: "login" | "details", customerId }
-  const [capsuleModal, setCapsuleModal] = useState({ open: false, step: "login", customerId: null });
+  // Create Capsule popup: { open, customerId }. No sign-in step: it opens
+  // straight on the event name and date.
+  const [capsuleModal, setCapsuleModal] = useState({ open: false, customerId: null });
   const [notice, setNotice] = useState("");
 
-  // "Create Capsule" / "Create Now": signed in (known from the server) → the
-  // event details; otherwise sign in first. No browser request needed.
+  // "Create Capsule" / "Create Now": open the event details at once. A user
+  // who happens to be signed in (known from the server) is sent as the owner.
   const openCreateCapsule = useCallback(
     (event) => {
       if (event) event.preventDefault();
-      setCapsuleModal(
-        currentUser
-          ? { open: true, step: "details", customerId: currentUser.id }
-          : { open: true, step: "login", customerId: null },
-      );
+      setCapsuleModal({ open: true, customerId: currentUser ? currentUser.id : null });
     },
     [currentUser],
   );
 
   // "Choose Annual Plan" and "Try Free Demo" open the same popup as "Create
-  // Capsule": sign in first, then the event details. GA records which one.
+  // Capsule". GA records which one.
   const openFrom = useCallback(
     (cta) => (event) => {
       trackEvent("cta_click", { cta });
@@ -79,24 +74,14 @@ export default function LandingPage({ market, messages, suggested, jsonLd, robot
   }, [router.isReady]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // "Sign out" in the header: the backend cleared the session cookie; show
-  // the page signed-out (Create Capsule asks to sign in again).
+  // the page signed-out.
   const handleSignedOut = useCallback(() => {
     setCurrentUser(null);
-    setCapsuleModal({ open: false, step: "login", customerId: null });
+    setCapsuleModal({ open: false, customerId: null });
     setNotice("");
   }, []);
 
   const closeCapsuleModal = useCallback(() => setCapsuleModal((m) => ({ ...m, open: false })), []);
-  // Back to "login" means the session ended (e.g. expired while the popup was open).
-  const changeCapsuleStep = useCallback((step) => {
-    if (step === "login") setCurrentUser(null);
-    setCapsuleModal((m) => ({ ...m, open: true, step }));
-  }, []);
-  // Logged in inside the popup: remember who, then show the event details.
-  const handleSignedIn = useCallback((signedInUser) => {
-    if (signedInUser) setCurrentUser(signedInUser);
-    setCapsuleModal({ open: true, step: "details", customerId: signedInUser ? signedInUser.id : null });
-  }, []);
   // After creating, open the capsule's weblink gallery page on this site.
   const handleCapsuleCreated = useCallback(
     (capsule) => {
@@ -120,18 +105,6 @@ export default function LandingPage({ market, messages, suggested, jsonLd, robot
 
   return (
     <>
-      {/* Visitors who aren't signed in may open the login popup: connect to
-          Google early and load its sign-in script once the page is idle, so
-          the Google button in the popup appears straight away instead of
-          after a second. The popup's own <Script> reuses this download. */}
-      {!currentUser && process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ? (
-        <>
-          <Head>
-            <link rel="preconnect" href="https://accounts.google.com" key="gsi-preconnect" />
-          </Head>
-          <Script src={GSI_SRC} strategy="lazyOnload" />
-        </>
-      ) : null}
       <Seo
         path={isWeddings ? "/weddings" : market.path}
         title={market.short && !isWeddings ? `${messages.meta.title} ${market.short}` : messages.meta.title}
@@ -172,11 +145,8 @@ export default function LandingPage({ market, messages, suggested, jsonLd, robot
       <Footer />
       <CreateCapsuleModal
         open={capsuleModal.open}
-        step={capsuleModal.step}
         customerId={capsuleModal.customerId}
-        onSignedIn={handleSignedIn}
         onClose={closeCapsuleModal}
-        onStepChange={changeCapsuleStep}
         onCreated={handleCapsuleCreated}
       />
       <p
@@ -190,10 +160,4 @@ export default function LandingPage({ market, messages, suggested, jsonLd, robot
       </p>
     </>
   );
-}
-
-// Same page as the backend's webLink (/weblink-gallery?galleryId=…), kept on
-// this site so it also works on localhost and preview deployments.
-function galleryPath(galleryId) {
-  return `/weblink-gallery?galleryId=${encodeURIComponent(galleryId)}`;
 }
