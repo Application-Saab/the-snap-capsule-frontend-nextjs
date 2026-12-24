@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Wedding Photo Sharing UK: QR Code Guest Photo Album | Snap Capsule",
-    "description": "Collect every guest's photos from your UK wedding or party in one private album. Guests scan a QR code, no app needed, and find their photos with a selfie. From £2.49 a year, stored on UK servers.",
+    "title": "Wedding Photo Sharing QR Code UK: Guest Photo Album | Snap Capsule",
+    "description": "Wedding photo sharing QR code for UK couples and hosts. Collect guest photos at your wedding or party in one private album, no app needed for older guests or anyone else. From £2.49 a year, stored on UK servers.",
     "productDescription": "A private wedding and event photo sharing website for UK couples and hosts: guests upload photos by scanning a QR code, AI face recognition sorts them, and selfie search shows each guest the photos they appear in. Photos are stored on UK servers.",
     "imageAlt": "Snap Capsule on a phone, showing a shared family event gallery"
   },
@@ -9,21 +9,22 @@
     "titleFirst": "Wedding Photo",
     "titleRest": "Sharing with One",
     "titleAccent": "QR Code",
-    "text": "One private album for every photo from your wedding or party. Guests scan a QR code to add theirs and find their own with a selfie. No app, and photos stored on UK servers.",
+    "text": "One private album for every photo from your wedding or party. Guests scan a QR code to add theirs and find their own with a selfie. No app to download, which suits older guests too, and photos stored on UK servers.",
     "imageAlt": "Snap Capsule on a phone, showing a family photo gallery"
   },
   "about": {
     "title": "The wedding and event photo sharing website for UK couples and hosts",
     "intro": [
-      "Snap Capsule is a private wedding and event photo sharing website that guests use in their phone's browser, with no app to download. You create an Event Capsule, print its QR code for your order of service, table plan or welcome sign, or share the link, and guests upload the photos they took by scanning the code. No more chasing photos through WhatsApp groups, hashtags and cloud folders after the day.",
+      "Snap Capsule is a private wedding and event photo sharing website that guests use in their phone's browser, with no app to download. You create an Event Capsule, print its QR code for your order of service, table plan or welcome sign, or share the link, and guests upload the photos they took by scanning the code. No more chasing photos through WhatsApp groups, hashtags and cloud folders after the day. It works in any phone's browser, so older guests can join as easily as everyone else.",
       "AI face recognition sorts the photos by face, and selfie-based photo sharing lets every guest find the photos they appear in with one selfie. Weddings, birthdays, christenings, hen and stag dos, graduations and corporate events: every photo stays together in one shared album that only your guests can open. Photos are stored on UK servers."
     ],
     "keywords": [
-      "QR code for wedding photos UK",
-      "Wedding guest photo album",
-      "Birthday photo album online",
+      "Wedding photo sharing QR code UK",
+      "QR code for wedding photos",
+      "Collect guest photos at wedding",
+      "Wedding photo sharing app UK",
+      "Wedding photo sharing, no app for guests",
       "Hen and stag do photo sharing",
-      "Corporate event photo sharing",
       "Photos stored on UK servers"
     ]
   },
@@ -230,12 +231,16 @@
         "a": "Every Event Capsule has its own wedding photo QR code. Print it with a ready-made template for your order of service, welcome sign or table cards. Guests point their phone camera at the code, the album opens in the browser, and they upload the photos and videos they took. A wedding QR code replaces all the \"please send me your pictures\" messages after the wedding."
       },
       {
-        "q": "How do I collect wedding photos from guests?",
+        "q": "How do I collect guest photos at my wedding in the UK?",
         "a": "Create an Event Capsule for the wedding, with an album for each part of the day. Put the QR code on your order of service, welcome sign and table plan, add the link to your wedding website or invitation, and ask guests to upload during the reception. Send one reminder in the family WhatsApp group the next day for anyone who forgot. The same steps work whenever you need to collect photos from guests at a party or event."
       },
       {
         "q": "What is the best way to share wedding photos with guests?",
         "a": "For wedding guest photo sharing, use one wedding guest photo album that everyone joins with a QR code or link, instead of WhatsApp groups or hashtags. Guests add the photos they took, each part of the day has its own album, and everyone can find, like and download the photos they're in."
+      },
+      {
+        "q": "Can older guests use it without an app?",
+        "a": "Yes. There is no app to download. Guests scan the QR code on your order of service or table plan, or open your link, and upload from the browser on any iPhone or Android phone, so grandparents and less technical guests can join without installing anything."
       },
       {
         "q": "Is Snap Capsule a wedding photo sharing app?",
